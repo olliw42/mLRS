@@ -26,6 +26,7 @@
 #include "../Common/protocols/crsf_protocol.h"
 #include "../Common/protocols/passthrough_protocol.h"
 #include "../Common/protocols/ardupilot_protocol.h"
+#include "../Common/protocols/px4_protocol.h"
 #include "jr_pin5_interface.h"
 
 
@@ -907,11 +908,13 @@ void tTxCrsf::handle_mavlink_msg_heartbeat(fmav_heartbeat_t* const payload)
 
     if (payload->autopilot == MAV_AUTOPILOT_ARDUPILOTMEGA) {
         ap_flight_mode_name4(flight_mode.flight_mode, ap_vehicle_from_mavtype(payload->type), payload->custom_mode);
+    } else if (payload->autopilot == MAV_AUTOPILOT_PX4) {
+        px4_flight_mode_name4(flight_mode.flight_mode, payload->custom_mode);
+    }
 
-        if ((payload->base_mode & MAV_MODE_FLAG_SAFETY_ARMED) == 0) {
-            // if (flight_mode.flight_mode[3] == ' ') flight_mode.flight_mode[3] = '\0';
+    // Indicate armed state in flight_mode even if flight_mode is not handled for this autopilot
+    if ((payload->base_mode & MAV_MODE_FLAG_SAFETY_ARMED) == 0) {
             strcat(flight_mode.flight_mode, "*");
-        }
     }
 
     crsf_status[CRSF_ITEM_FLIGHT_MODE].updated = true;
