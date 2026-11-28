@@ -18,11 +18,7 @@
 #include "../Common/protocols/mbridge_protocol.h"
 
 
-extern uint16_t micros16(void);
 extern volatile uint32_t millis32(void);
-extern bool connected(void);
-extern uint8_t mavlink_vehicle_state(void);
-extern tStats stats;
 
 
 //-------------------------------------------------------

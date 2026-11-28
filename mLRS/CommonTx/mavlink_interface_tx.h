@@ -229,7 +229,7 @@ void tTxMavlink::Init(tSerialBase* const _crsfbridge)
 }
 
 
-uint8_t tTxMavlink::VehicleState(void)
+uint8_t tTxMavlink::VehicleState(void) // currently not used
 {
     return vehicle.State();
 }
@@ -945,7 +945,7 @@ void tTxVehicle::Init(void)
 }
 
 
-uint8_t tTxVehicle::State(void)
+uint8_t tTxVehicle::State(void) // currently not used
 {
     if (is_armed == UINT8_MAX) return UINT8_MAX;
     if (is_armed == 1 && is_flying == 1) return 2;
@@ -982,6 +982,7 @@ void tTxVehicle::Do(void)
 }
 
 
+// called by tTxMavlink.Do()
 bool tTxVehicle::RequestParamBattCapacity(void)
 {
     if (trigger_param_request) {
@@ -993,9 +994,28 @@ bool tTxVehicle::RequestParamBattCapacity(void)
 }
 
 
+void tTxVehicle::handle_heartbeat(fmav_message_t* const msg, fmav_heartbeat_t* const payload)
+{
+    // TODO PX4 ??
+    if (payload->autopilot == MAV_AUTOPILOT_ARDUPILOTMEGA) {
+        sysid = msg->sysid;
+
+        is_armed = (payload->base_mode & MAV_MODE_FLAG_SAFETY_ARMED) ? 1 : 0;
+    }
+}
+
+
+bool tTxVehicle::is_seen_and_msg_is_for_autopilot(fmav_message_t* const msg)
+{
+    if (!sysid) return false;
+    if (msg->sysid != sysid || msg->compid != MAV_COMP_ID_AUTOPILOT1) return false;
+    return true;
+}
+
+
+// only called if is_seen_and_msg_is_for_autopilot() returns true
 void tTxVehicle::handle_param_value(fmav_message_t* const msg)
 {
-    // we have checked already that msg comes from our autopilot
     if (param_request_cnt < 0) return; // we do have it already, so let's save time and not process again
 
     fmav_param_value_t payload;
@@ -1021,25 +1041,7 @@ void tTxVehicle::handle_param_value(fmav_message_t* const msg)
 }
 
 
-bool tTxVehicle::is_seen_and_msg_is_for_autopilot(fmav_message_t* const msg)
-{
-    if (!sysid) return false;
-    if (msg->sysid != sysid || msg->compid != MAV_COMP_ID_AUTOPILOT1) return false;
-    return true;
-}
-
-
-void tTxVehicle::handle_heartbeat(fmav_message_t* const msg, fmav_heartbeat_t* const payload)
-{
-    // TODO: PX4 ??
-    if (payload->autopilot == MAV_AUTOPILOT_ARDUPILOTMEGA) {
-        sysid = msg->sysid;
-
-        is_armed = (payload->base_mode & MAV_MODE_FLAG_SAFETY_ARMED) ? 1 : 0;
-    }
-}
-
-
+// only called if is_seen_and_msg_is_for_autopilot() returns true
 void tTxVehicle::handle_extended_sys_state(fmav_extended_sys_state_t* const payload)
 {
     is_flying = (payload->landed_state == MAV_LANDED_STATE_IN_AIR) ? 1 : 0;

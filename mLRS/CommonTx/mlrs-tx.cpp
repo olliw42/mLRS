@@ -156,12 +156,6 @@ tTxMsp msp;
 tTxSxSerial sx_serial;
 
 
-uint8_t mavlink_vehicle_state(void)
-{
-    return mavlink.VehicleState();
-}
-
-
 //-------------------------------------------------------
 // Display
 //-------------------------------------------------------

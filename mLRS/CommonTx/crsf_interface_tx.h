@@ -31,6 +31,7 @@
 
 extern uint16_t micros16(void);
 extern volatile uint32_t millis32(void);
+extern bool connected(void);
 extern tSetupMetaData SetupMetaData;
 extern tSetup Setup;
 extern tGlobalConfig Config;
