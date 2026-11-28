@@ -58,6 +58,7 @@ class tTxVehicle
     void handle_param_value(fmav_message_t* const msg);
 
     uint8_t sysid; // 0 indicates autopilot not detected, indicates data is invalid
+    uint8_t autopilot;
   private:
     uint8_t is_armed;
     uint8_t is_flying;
@@ -557,6 +558,7 @@ uint8_t rssi, remrssi, txbuf, noise;
 }
 
 
+// ensure it's called only if vehicle.sysid is known
 void tTxMavlink::send_param_request_read(const char* const requested_param_id)
 {
 char param_id[16+1];
@@ -936,6 +938,7 @@ void tTxMavlink::component_init(void)
 void tTxVehicle::Init(void)
 {
     sysid = 0;
+    autopilot = MAV_AUTOPILOT_INVALID;
     is_armed = UINT8_MAX;
     is_flying = UINT8_MAX;
 
@@ -972,6 +975,8 @@ void tTxVehicle::Do(void)
     // sysid > 0 (which means we see a fc) and
     // param_request_cnt > 0 (which means we don't have gotten that value yet)
 
+    if (autopilot != MAV_AUTOPILOT_ARDUPILOTMEGA) return; // BATT_CAPACITY is specific to ArduPilot
+
     if (param_request_cnt > 0) {
         if ((tnow_ms - param_request_tlast_ms) > 1563) {
             param_request_tlast_ms = tnow_ms;
@@ -996,10 +1001,9 @@ bool tTxVehicle::RequestParamBattCapacity(void)
 
 void tTxVehicle::handle_heartbeat(fmav_message_t* const msg, fmav_heartbeat_t* const payload)
 {
-    // TODO PX4 ??
-    if (payload->autopilot == MAV_AUTOPILOT_ARDUPILOTMEGA) {
+    if (payload->autopilot == MAV_AUTOPILOT_ARDUPILOTMEGA || payload->autopilot == MAV_AUTOPILOT_PX4) {
         sysid = msg->sysid;
-
+        autopilot = payload->autopilot;
         is_armed = (payload->base_mode & MAV_MODE_FLAG_SAFETY_ARMED) ? 1 : 0;
     }
 }
