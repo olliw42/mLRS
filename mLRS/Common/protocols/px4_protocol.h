@@ -79,7 +79,7 @@ void px4_flight_mode_name4(char* const name4, uint32_t custom_mode)
         case PX4_CUSTOM_SUB_MODE_POSCTL_POSCTL: strcpy(name4, "POSI"); break;
         case PX4_CUSTOM_SUB_MODE_POSCTL_ORBIT:  strcpy(name4, "ORBT"); break;
         case PX4_CUSTOM_SUB_MODE_POSCTL_SLOW:   strcpy(name4, "SLOW"); break;
-        default: strcpy(name4, ""); break;
+        default: strcpy(name4, "?   "); break;
         }
         break;
 
@@ -96,7 +96,7 @@ void px4_flight_mode_name4(char* const name4, uint32_t custom_mode)
         case PX4_CUSTOM_SUB_MODE_AUTO_VTOL_TAKEOFF:  strcpy(name4, "VTKO"); break;
         case PX4_CUSTOM_SUB_MODE_GUIDED_COURSE:      strcpy(name4, "GUID"); break;
         case PX4_CUSTOM_SUB_MODE_AUTO_DESCEND:       strcpy(name4, "DESC"); break;
-        default: strcpy(name4, ""); break;
+        default: strcpy(name4, "?   "); break;
         }
         break;
 
@@ -109,7 +109,7 @@ void px4_flight_mode_name4(char* const name4, uint32_t custom_mode)
     case PX4_CUSTOM_MAIN_MODE_ALTITUDE_CRUISE:  strcpy(name4, "CRUS"); break;
     case PX4_CUSTOM_MAIN_MODE_MANUAL_PARKING:   strcpy(name4, "PARK"); break;
 
-    default: strcpy(name4, ""); break;
+    default: strcpy(name4, "?   "); break;
     }
 }
 

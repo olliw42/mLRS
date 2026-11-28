@@ -111,7 +111,6 @@ class tTxCrsf : public tPin5BridgeBase, public tSerialBase
 
   private:
     // helper
-    void base_flight_mode_name4( char* const name4, uint8_t base_mode);
     void send_frame(const uint8_t frame_id, void* const payload, uint8_t payload_len);
 
     uint8_t crc8(const uint8_t* const buf);
@@ -901,26 +900,6 @@ uint8_t len;
 #define CRSF_REV_U16(x)  __REV16(x)
 #define CRSF_REV_I16(x)  __REVSH(x)
 #define CRSF_REV_U32(x)  __REV(x)
-
-// Generic MAVLink base_mode fallback (autopilot type is unknown)
-void tTxCrsf::base_flight_mode_name4( char* const name4, uint8_t base_mode)
-{
-    if (base_mode & MAV_MODE_FLAG_TEST_ENABLED) {
-        strcpy( name4, "TEST");
-    } else if (base_mode & MAV_MODE_FLAG_AUTO_ENABLED) {
-        strcpy( name4, "AUTO");
-    } else if (base_mode & MAV_MODE_FLAG_GUIDED_ENABLED) {
-        strcpy( name4, "GUID");
-    } else if (base_mode & MAV_MODE_FLAG_STABILIZE_ENABLED) {
-        strcpy( name4, "STAB");
-    } else if (base_mode & MAV_MODE_FLAG_HIL_ENABLED) {
-        strcpy( name4, "HIL ");
-    } else if (base_mode & MAV_MODE_FLAG_MANUAL_INPUT_ENABLED) {
-        strcpy( name4, "MANU");
-    } else {
-        strcpy( name4, "?   ");
-    }
-}
 
 void tTxCrsf::handle_mavlink_msg_heartbeat(fmav_heartbeat_t* const payload)
 {

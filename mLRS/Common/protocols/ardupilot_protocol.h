@@ -144,7 +144,7 @@ void ap_copter_flight_mode_name4(char* const name4, uint8_t flight_mode)
     case AP_COPTER_FLIGHTMODE_AUTO_RTL:     strcpy(name4, "ARTL"); break;
     case AP_COPTER_FLIGHTMODE_TURTLE:       strcpy(name4, "TRTL"); break;
     default:
-        strcpy(name4, "");
+        strcpy(name4, "?   ");
     }
 }
 
@@ -181,7 +181,7 @@ void ap_plane_flight_mode_name4(char* const name4, uint8_t flight_mode)
     case AP_PLANE_FLIGHTMODE_AUTOLAND:      strcpy(name4, "ALND"); break;
     case AP_PLANE_FLIGHTMODE_GLIDE:         strcpy(name4, "GLID"); break;
     default:
-        strcpy(name4, "");
+        strcpy(name4, "?   ");
     }
 }
 
@@ -205,7 +205,7 @@ void ap_rover_flight_mode_name4(char* const name4, uint8_t flight_mode)
     case AP_ROVER_FLIGHTMODE_GUIDED:        strcpy(name4, "GUID"); break;
     case AP_ROVER_FLIGHTMODE_INITIALISING:  strcpy(name4, "INIT"); break;
     default:
-        strcpy(name4, "");
+        strcpy(name4, "?   ");
     }
 }
 
@@ -226,7 +226,7 @@ void ap_sub_flight_mode_name4(char* const name4, uint8_t flight_mode)
     case AP_SUB_FLIGHTMODE_MOTOR_DETECT:    strcpy(name4, "DETE"); break;
     case AP_SUB_FLIGHTMODE_SURFTRAK:        strcpy(name4, "STRK"); break;
     default:
-        strcpy(name4, "");
+        strcpy(name4, "?   ");
     }
 }
 
@@ -294,10 +294,29 @@ void ap_flight_mode_name4(char* const name4, uint8_t vehicle, uint8_t flight_mod
         return;
     }
 
-    strcpy(name4, "");
+    strcpy(name4, "?   ");
 }
 
 
+// Generic MAVLink base_mode fallback (autopilot type is unknown)
+void base_flight_mode_name4( char* const name4, uint8_t base_mode)
+{
+    if (base_mode & MAV_MODE_FLAG_TEST_ENABLED) {
+        strcpy( name4, "TEST");
+    } else if (base_mode & MAV_MODE_FLAG_AUTO_ENABLED) {
+        strcpy( name4, "AUTO");
+    } else if (base_mode & MAV_MODE_FLAG_GUIDED_ENABLED) {
+        strcpy( name4, "GUID");
+    } else if (base_mode & MAV_MODE_FLAG_STABILIZE_ENABLED) {
+        strcpy( name4, "STAB");
+    } else if (base_mode & MAV_MODE_FLAG_HIL_ENABLED) {
+        strcpy( name4, "HIL ");
+    } else if (base_mode & MAV_MODE_FLAG_MANUAL_INPUT_ENABLED) {
+        strcpy( name4, "MANU");
+    } else {
+        strcpy( name4, "?   ");
+    }
+}
 
 #endif // ARDUPILOT_PROTOCOL_H
 
