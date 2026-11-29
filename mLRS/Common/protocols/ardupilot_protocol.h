@@ -298,25 +298,26 @@ void ap_flight_mode_name4(char* const name4, uint8_t vehicle, uint8_t flight_mod
 }
 
 
-// Generic MAVLink base_mode fallback (autopilot type is unknown)
-void base_flight_mode_name4( char* const name4, uint8_t base_mode)
+// generic MAVLink base_mode fallback (autopilot flight mode from custom_mode is unknown)
+void base_flight_mode_name4(char* const name4, uint8_t base_mode)
 {
     if (base_mode & MAV_MODE_FLAG_TEST_ENABLED) {
-        strcpy( name4, "TEST");
+        strcpy(name4, "TEST");
     } else if (base_mode & MAV_MODE_FLAG_AUTO_ENABLED) {
-        strcpy( name4, "AUTO");
+        strcpy(name4, "AUTO");
     } else if (base_mode & MAV_MODE_FLAG_GUIDED_ENABLED) {
-        strcpy( name4, "GUID");
+        strcpy(name4, "GUID");
     } else if (base_mode & MAV_MODE_FLAG_STABILIZE_ENABLED) {
-        strcpy( name4, "STAB");
+        strcpy(name4, "STAB");
     } else if (base_mode & MAV_MODE_FLAG_HIL_ENABLED) {
-        strcpy( name4, "HIL ");
+        strcpy(name4, "HIL ");
     } else if (base_mode & MAV_MODE_FLAG_MANUAL_INPUT_ENABLED) {
-        strcpy( name4, "MANU");
+        strcpy(name4, "MANU");
     } else {
-        strcpy( name4, "?   ");
+        strcpy(name4, "?   ");
     }
 }
+
 
 #endif // ARDUPILOT_PROTOCOL_H
 

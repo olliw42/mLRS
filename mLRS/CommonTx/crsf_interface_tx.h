@@ -901,6 +901,7 @@ uint8_t len;
 #define CRSF_REV_I16(x)  __REVSH(x)
 #define CRSF_REV_U32(x)  __REV(x)
 
+
 void tTxCrsf::handle_mavlink_msg_heartbeat(fmav_heartbeat_t* const payload)
 {
     memset(flight_mode.flight_mode, 0, sizeof(flight_mode.flight_mode));
@@ -913,9 +914,9 @@ void tTxCrsf::handle_mavlink_msg_heartbeat(fmav_heartbeat_t* const payload)
         base_flight_mode_name4(flight_mode.flight_mode, payload->base_mode);
     }
 
-    // Indicate armed state in flight_mode
+    // indicate armed state in flight_mode
     if ((payload->base_mode & MAV_MODE_FLAG_SAFETY_ARMED) == 0) {
-            strcat(flight_mode.flight_mode, "*");
+        strcat(flight_mode.flight_mode, "*");
     }
 
     crsf_status[CRSF_ITEM_FLIGHT_MODE].updated = true;

@@ -3,9 +3,8 @@
 // Copyright (c) MLRS project
 // GPL3
 // https://www.gnu.org/licenses/gpl-3.0.de.html
-// OlliW @ www.olliw.eu
 //*******************************************************
-// ArduPilot Protocol Stuff
+// PX4 Protocol Stuff
 //*******************************************************
 #pragma once
 #ifndef PX4_PROTOCOL_H
@@ -14,12 +13,13 @@
 #include <stdint.h>
 #include <string.h>
 
-//*******************************************************
+
+//-------------------------------------------------------
 // PX4 flight modes
-//*******************************************************
+//-------------------------------------------------------
 
 // enums from PX4-Autopilot: src/modules/commander/px4_custom_mode.h
-enum PX4_CUSTOM_MAIN_MODE {
+typedef enum {
     PX4_CUSTOM_MAIN_MODE_MANUAL = 1,
     PX4_CUSTOM_MAIN_MODE_ALTCTL = 2,
     PX4_CUSTOM_MAIN_MODE_POSCTL = 3,
@@ -32,10 +32,10 @@ enum PX4_CUSTOM_MAIN_MODE {
     PX4_CUSTOM_MAIN_MODE_TERMINATION = 10,
     PX4_CUSTOM_MAIN_MODE_ALTITUDE_CRUISE = 11,
     PX4_CUSTOM_MAIN_MODE_MANUAL_PARKING = 12,
+} PX4_CUSTOM_MAIN_MODE_ENUM;
 
-};
 
-enum PX4_CUSTOM_SUB_MODE_AUTO {
+typedef enum {
     PX4_CUSTOM_SUB_MODE_AUTO_READY = 1,
     PX4_CUSTOM_SUB_MODE_AUTO_TAKEOFF = 2,
     PX4_CUSTOM_SUB_MODE_AUTO_LOITER = 3,
@@ -56,13 +56,14 @@ enum PX4_CUSTOM_SUB_MODE_AUTO {
     PX4_CUSTOM_SUB_MODE_EXTERNAL8 = 18,
     PX4_CUSTOM_SUB_MODE_GUIDED_COURSE = 19,
     PX4_CUSTOM_SUB_MODE_AUTO_DESCEND = 20,
-};
+} PX4_CUSTOM_SUB_MODE_AUTO_ENUM;
 
-enum PX4_CUSTOM_SUB_MODE_POSCTL {
+
+typedef enum {
     PX4_CUSTOM_SUB_MODE_POSCTL_POSCTL = 0,
     PX4_CUSTOM_SUB_MODE_POSCTL_ORBIT = 1,
     PX4_CUSTOM_SUB_MODE_POSCTL_SLOW = 2,
-};
+} PX4_CUSTOM_SUB_MODE_POSCTL_ENUM;
 
 
 void px4_flight_mode_name4(char* const name4, uint32_t custom_mode)
@@ -71,15 +72,17 @@ void px4_flight_mode_name4(char* const name4, uint32_t custom_mode)
     uint8_t sub_mode  = (custom_mode >> 24) & 0xFF;
 
     switch (main_mode) {
-    case PX4_CUSTOM_MAIN_MODE_MANUAL:          strcpy(name4, "MANU"); break;
-    case PX4_CUSTOM_MAIN_MODE_ALTCTL:          strcpy(name4, "ALTH"); break;
+    case PX4_CUSTOM_MAIN_MODE_MANUAL:                strcpy(name4, "MANU"); break;
+    case PX4_CUSTOM_MAIN_MODE_ALTCTL:                strcpy(name4, "ALTH"); break;
 
     case PX4_CUSTOM_MAIN_MODE_POSCTL:
         switch (sub_mode) {
-        case PX4_CUSTOM_SUB_MODE_POSCTL_POSCTL: strcpy(name4, "POSI"); break;
-        case PX4_CUSTOM_SUB_MODE_POSCTL_ORBIT:  strcpy(name4, "ORBT"); break;
-        case PX4_CUSTOM_SUB_MODE_POSCTL_SLOW:   strcpy(name4, "SLOW"); break;
-        default: strcpy(name4, "?   "); break;
+        case PX4_CUSTOM_SUB_MODE_POSCTL_POSCTL:      strcpy(name4, "POSI"); break;
+        case PX4_CUSTOM_SUB_MODE_POSCTL_ORBIT:       strcpy(name4, "ORBT"); break;
+        case PX4_CUSTOM_SUB_MODE_POSCTL_SLOW:        strcpy(name4, "SLOW"); break;
+        default:
+            strcpy(name4, "?   ");
+            break;
         }
         break;
 
@@ -96,21 +99,26 @@ void px4_flight_mode_name4(char* const name4, uint32_t custom_mode)
         case PX4_CUSTOM_SUB_MODE_AUTO_VTOL_TAKEOFF:  strcpy(name4, "VTKO"); break;
         case PX4_CUSTOM_SUB_MODE_GUIDED_COURSE:      strcpy(name4, "GUID"); break;
         case PX4_CUSTOM_SUB_MODE_AUTO_DESCEND:       strcpy(name4, "DESC"); break;
-        default: strcpy(name4, "?   "); break;
+        default:
+            strcpy(name4, "?   ");
+            break;
         }
         break;
 
-    case PX4_CUSTOM_MAIN_MODE_ACRO:             strcpy(name4, "ACRO"); break;
-    case PX4_CUSTOM_MAIN_MODE_OFFBOARD:         strcpy(name4, "OFFB"); break;
-    case PX4_CUSTOM_MAIN_MODE_STABILIZED:       strcpy(name4, "STAB"); break;
-    case PX4_CUSTOM_MAIN_MODE_RATTITUDE_LEGACY: strcpy(name4, "RATT"); break;
-    case PX4_CUSTOM_MAIN_MODE_SIMPLE:           strcpy(name4, "SIMP"); break;
-    case PX4_CUSTOM_MAIN_MODE_TERMINATION:      strcpy(name4, "TERM"); break;
-    case PX4_CUSTOM_MAIN_MODE_ALTITUDE_CRUISE:  strcpy(name4, "CRUS"); break;
-    case PX4_CUSTOM_MAIN_MODE_MANUAL_PARKING:   strcpy(name4, "PARK"); break;
+    case PX4_CUSTOM_MAIN_MODE_ACRO:                  strcpy(name4, "ACRO"); break;
+    case PX4_CUSTOM_MAIN_MODE_OFFBOARD:              strcpy(name4, "OFFB"); break;
+    case PX4_CUSTOM_MAIN_MODE_STABILIZED:            strcpy(name4, "STAB"); break;
+    case PX4_CUSTOM_MAIN_MODE_RATTITUDE_LEGACY:      strcpy(name4, "RATT"); break;
+    case PX4_CUSTOM_MAIN_MODE_SIMPLE:                strcpy(name4, "SIMP"); break;
+    case PX4_CUSTOM_MAIN_MODE_TERMINATION:           strcpy(name4, "TERM"); break;
+    case PX4_CUSTOM_MAIN_MODE_ALTITUDE_CRUISE:       strcpy(name4, "CRUS"); break;
+    case PX4_CUSTOM_MAIN_MODE_MANUAL_PARKING:        strcpy(name4, "PARK"); break;
 
-    default: strcpy(name4, "?   "); break;
+    default:
+        strcpy(name4, "?   ");
+        break;
     }
 }
+
 
 #endif // PX4_PROTOCOL_H
