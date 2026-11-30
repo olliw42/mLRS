@@ -9,7 +9,7 @@
  run_make_firmwares.py
  3rd version, doesn't use make but calls gnu directly
  gave up on cmake, hence naive by hand
- version 27.11.2026
+ version 30.11.2026
 ********************************************************
 '''
 import os
@@ -856,7 +856,7 @@ class cTargetF103CB(cTargetF1):
 
 class cTargetF103RB(cTargetF1):
     def __init__(self, target, target_D, extra_D_list, build_dir, elf_name, package):
-        if package == '': package = 'hx'
+        if package == '': package = 'tx'
         super().__init__(
             target, target_D,
             'STM32F103xB', 'startup_stm32f103rb'+package.lower()+'.s', 'STM32F103RB'+package.upper()+'_FLASH.ld',
@@ -865,7 +865,7 @@ class cTargetF103RB(cTargetF1):
 
 class cTargetG431KB(cTargetG4):
     def __init__(self, target, target_D, extra_D_list, build_dir, elf_name, package):
-        if package == '': package = 'ux'
+        if package == '': package = 'tx'
         super().__init__(
             target, target_D,
             'STM32G431xx', 'startup_stm32g431kb'+package.lower()+'.s', 'STM32G431KB'+package.upper()+'_FLASH.ld',
@@ -873,7 +873,7 @@ class cTargetG431KB(cTargetG4):
 
 class cTargetG441KB(cTargetG4): #is code compatible to G431KB!?
     def __init__(self, target, target_D, extra_D_list, build_dir, elf_name, package):
-        if package == '': package = 'ux'
+        if package == '': package = 'tx'
         super().__init__(
             target, target_D,
             'STM32G441xx',  'startup_stm32g441kb'+package.lower()+'.s', 'STM32G441KB'+package.upper()+'_FLASH.ld',
@@ -881,7 +881,7 @@ class cTargetG441KB(cTargetG4): #is code compatible to G431KB!?
 
 class cTargetG431CB(cTargetG4):
     def __init__(self, target, target_D, extra_D_list, build_dir, elf_name, package):
-        if package == '': package = 'ux'
+        if package == '': package = 'tx'
         super().__init__(
             target, target_D,
             'STM32G431xx', 'startup_stm32g431cb'+package.lower()+'.s', 'STM32G431CB'+package.upper()+'_FLASH.ld',
@@ -897,7 +897,7 @@ class cTargetG491RE(cTargetG4):
 
 class cTargetG473CE(cTargetG4):
     def __init__(self, target, target_D, extra_D_list, build_dir, elf_name, package):
-        if package == '': package = 'ux'
+        if package == '': package = 'tx'
         super().__init__(
             target, target_D,
             'STM32G473xx', 'startup_stm32g473ce'+package.lower()+'.s', 'STM32G473CE'+package.upper()+'_FLASH.ld',
@@ -905,7 +905,7 @@ class cTargetG473CE(cTargetG4):
 
 class cTargetG474CE(cTargetG4):
     def __init__(self, target, target_D, extra_D_list, build_dir, elf_name, package):
-        if package == '': package = 'ux'
+        if package == '': package = 'tx'
         super().__init__(
             target, target_D,
             'STM32G474xx', 'startup_stm32g474ce'+package.lower()+'.s', 'STM32G474CE'+package.upper()+'_FLASH.ld',
@@ -1041,7 +1041,7 @@ TLIST = [
         'target' : 'rx-diy-e28-g441kb',                 'target_D' : 'RX_DIY_E28_G441KB',
         'extra_D_list' : [], 'appendix' : ''
     },{
-        'target' : 'rx-diy-WioE5-E22-dual-wle5jc',      'target_D' : 'RX_DIY_WIOE5_E22_WLE5JC',
+        'target' : 'rx-diy-WioE5-E22-wle5jc',           'target_D' : 'RX_DIY_WIOE5_E22_WLE5JC',
         'extra_D_list' : [], 'appendix' : ''
     },{
         'target' : 'rx-diy-NiceRF-LR2021-g431kb',       'target_D' : 'RX_DIY_NICERF_LR2021_G431KB',
@@ -1083,7 +1083,7 @@ TLIST = [
         'target' : 'tx-diy-e28dual-module02-g491re',    'target_D' : 'TX_DIY_E28DUAL_MODULE02_G491RE',
         'extra_D_list' : [], 'appendix' : ''
     },{
-        'target' : 'tx-diy-WioE5-E22-dual-wle5jc',      'target_D' : 'TX_DIY_WIOE5_E22_WLE5JC',
+        'target' : 'tx-diy-WioE5-E22-wle5jc',           'target_D' : 'TX_DIY_WIOE5_E22_WLE5JC',
         'extra_D_list' : [], 'appendix' : ''
     },{
         'target' : 'tx-diy-NiceRF-LR2021-g431kb',       'target_D' : 'TX_DIY_NICERF_LR2021_G431KB',
@@ -1112,36 +1112,36 @@ TLIST = [
     },{
 
 #-- rx easytosolder E77 E22
-        'target' : 'rx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'RX_DIY_E77_E22_WLE5CC',
+        'target' : 'rx-easysolder-E77-E22-wle5cc',      'target_D' : 'RX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_NO_DIVERSITY'],
         'appendix' : '-tcxo',
     },{
-        'target' : 'rx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'RX_DIY_E77_E22_WLE5CC',
+        'target' : 'rx-easysolder-E77-E22-wle5cc',      'target_D' : 'RX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_DIVERSITY'],
         'appendix' : '-diversity-tcxo',
     },{
-        'target' : 'rx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'RX_DIY_E77_E22_WLE5CC',
+        'target' : 'rx-easysolder-E77-E22-wle5cc',      'target_D' : 'RX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_NO_DIVERSITY','MLRS_FEATURE_E77_XTAL'],
         'appendix' : '-xtal',
     },{
-        'target' : 'rx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'RX_DIY_E77_E22_WLE5CC',
+        'target' : 'rx-easysolder-E77-E22-wle5cc',      'target_D' : 'RX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_DIVERSITY','MLRS_FEATURE_E77_XTAL'],
         'appendix' : '-diversity-xtal',
     },{
 #-- tx easytosolder E77 E22
-        'target' : 'tx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'TX_DIY_E77_E22_WLE5CC',
+        'target' : 'tx-easysolder-E77-E22-wle5cc',      'target_D' : 'TX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_NO_DIVERSITY'],
         'appendix' : '-tcxo',
     },{
-        'target' : 'tx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'TX_DIY_E77_E22_WLE5CC',
+        'target' : 'tx-easysolder-E77-E22-wle5cc',      'target_D' : 'TX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_DIVERSITY'],
         'appendix' : '-diversity-tcxo',
     },{
-        'target' : 'tx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'TX_DIY_E77_E22_WLE5CC',
+        'target' : 'tx-easysolder-E77-E22-wle5cc',      'target_D' : 'TX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_NO_DIVERSITY','MLRS_FEATURE_E77_XTAL'],
         'appendix' : '-xtal',
     },{
-        'target' : 'tx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'TX_DIY_E77_E22_WLE5CC',
+        'target' : 'tx-easysolder-E77-E22-wle5cc',      'target_D' : 'TX_DIY_E77_E22_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_DIVERSITY','MLRS_FEATURE_E77_XTAL'],
         'appendix' : '-diversity-xtal',
     },{
@@ -1154,11 +1154,11 @@ TLIST = [
         'extra_D_list' : ['MLRS_FEATURE_E77_XTAL'],
         'appendix' : '-xtal',
     },{
-        'target' : 'rx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'RX_DIY_E77_E22_DUALBAND_WLE5CC',
+        'target' : 'rx-easysolder-E77-E22-wle5cc',      'target_D' : 'RX_DIY_E77_E22_DUALBAND_WLE5CC',
         'extra_D_list' : [],
         'appendix' : '-dualband-tcxo',
     },{
-        'target' : 'rx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'RX_DIY_E77_E22_DUALBAND_WLE5CC',
+        'target' : 'rx-easysolder-E77-E22-wle5cc',      'target_D' : 'RX_DIY_E77_E22_DUALBAND_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_E77_XTAL'],
         'appendix' : '-dualband-xtal',
 
@@ -1172,11 +1172,11 @@ TLIST = [
         'appendix' : '-xtal',
 
     },{
-        'target' : 'tx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'TX_DIY_E77_E22_DUALBAND_WLE5CC',
+        'target' : 'tx-easysolder-E77-E22-wle5cc',      'target_D' : 'TX_DIY_E77_E22_DUALBAND_WLE5CC',
         'extra_D_list' : [],
         'appendix' : '-dualband-tcxo',
     },{
-        'target' : 'tx-easysolder-E77-E22-dual-wle5cc', 'target_D' : 'TX_DIY_E77_E22_DUALBAND_WLE5CC',
+        'target' : 'tx-easysolder-E77-E22-wle5cc',      'target_D' : 'TX_DIY_E77_E22_DUALBAND_WLE5CC',
         'extra_D_list' : ['MLRS_FEATURE_E77_XTAL'],
         'appendix' : '-dualband-xtal',
 

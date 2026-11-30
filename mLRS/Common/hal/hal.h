@@ -175,9 +175,6 @@ extern "C" { void delay_ms(uint16_t ms); }
 
 //-- SeeedStudio WioE5 boards
 
-#ifdef RX_WIO_E5_GROVE_WLE5JC
-#include "stm32/rx-hal-WioE5-Grove-wle5jc.h"
-#endif
 #ifdef RX_WIO_E5_MINI_WLE5JC
 #include "stm32/rx-hal-WioE5-Mini-wle5jc.h"
 #endif

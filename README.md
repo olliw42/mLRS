@@ -138,7 +138,7 @@ Once your hardware is flashed, you can use the mLRS transmitter to configure the
 
 ## Software: Installation Bits and Bops ##
 
-mLRS uses STM32CubeIDE for STM32 targets, and PlatformIO with VSCode for ESP32 and ESP8285 targets. For details see:
+mLRS uses STM32CubeIDE/SM32CubeMX for STM32 targets, and PlatformIO with VSCode for ESP32 and ESP8285 targets. For details see:
 
 - [STM32 Development](https://github.com/olliw42/mLRS-docu/blob/main/docs/STM32_DEVELOPMENT.md)
 - [ESP Development](https://github.com/olliw42/mLRS-docu/blob/main/docs/ESP_DEVELOPMENT.md)

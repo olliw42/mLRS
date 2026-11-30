@@ -20,31 +20,31 @@
 	</buildSpec>
 	<natures>
 		<nature>com.st.stm32cube.ide.mcu.MCUProjectNature</nature>
-		<nature>com.st.stm32cube.ide.mcu.MCUCubeProjectNature</nature>
 		<nature>org.eclipse.cdt.core.cnature</nature>
-		<nature>org.eclipse.cdt.core.ccnature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCUCubeIdeServicesRevAev2ProjectNature</nature>
+		<nature>com.st.stm32cube.ide.mcu.MCUCubeProjectNature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCUAdvancedStructureProjectNature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCUSingleCpuProjectNature</nature>
 		<nature>com.st.stm32cube.ide.mcu.MCURootProjectNature</nature>
 		<nature>org.eclipse.cdt.managedbuilder.core.managedBuildNature</nature>
 		<nature>org.eclipse.cdt.managedbuilder.core.ScannerConfigNature</nature>
+		<nature>org.eclipse.cdt.core.ccnature</nature>
 	</natures>
 	<linkedResources>
 		<link>
 			<name>Common</name>
 			<type>2</type>
-			<location>WORKSPACE_LOC/Common</location>
+			<location>PARENT-1-PROJECT_LOC/Common</location>
 		</link>
 		<link>
 			<name>CommonTx</name>
 			<type>2</type>
-			<location>WORKSPACE_LOC/CommonTx</location>
+			<location>PARENT-1-PROJECT_LOC/CommonTx</location>
 		</link>
 		<link>
 			<name>modules</name>
 			<type>2</type>
-			<location>WORKSPACE_LOC/modules</location>
+			<location>PARENT-1-PROJECT_LOC/modules</location>
 		</link>
 	</linkedResources>
 </projectDescription>
