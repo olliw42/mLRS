@@ -453,6 +453,13 @@ extern "C" { void delay_ms(uint16_t ms); }
 #endif
 
 
+//-- MCU dependent
+
+#if defined STM32G4 || defined ESP32
+  #define USE_PRIVACY
+#endif
+
+
 //-- checks
 
 #if !defined DEVICE_IS_TRANSMITTER && !defined DEVICE_IS_RECEIVER
