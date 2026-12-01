@@ -170,14 +170,17 @@ void init_hw(void)
 //-------------------------------------------------------
 
 volatile uint32_t irq_pending; // 0, 0x01, 0x02
-uint32_t irq_status;
-uint32_t irq2_status;
+volatile uint32_t irq_status;
+volatile uint32_t irq2_status;
 
 IRQHANDLER(
 void SX_DIO_EXTI_IRQHandler(void)
 {
     sx_dio_exti_isr_clearflag();
     irq_pending |= 0x01;
+#ifdef STM32WL // this is nasty, WLE dio isr is level not edge triggered, so this must come here
+    irq_status = sx.GetAndClearIrqStatus(SX_IRQ_ALL);
+#endif
 })
 #ifdef USE_SX2
 IRQHANDLER(
@@ -196,7 +199,9 @@ void sx_isr_handler(void)
     )
 
     if (pending & 0x01) {
-      irq_status = sx.GetAndClearIrqStatus(SX_IRQ_ALL);
+#ifndef STM32WL
+        irq_status = sx.GetAndClearIrqStatus(SX_IRQ_ALL);
+#endif
         if (irq_status & SX_IRQ_RX_DONE) {
             if (bind.IsInBind()) {
                 uint64_t bind_signature;
