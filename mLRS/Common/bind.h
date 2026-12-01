@@ -377,6 +377,12 @@ uint8_t tBindBase::do_receive(uint8_t antenna, bool do_clock_reset)
         ok = (crc == txBindFrame.crc);
     }
 
+#ifndef USE_PRIVACY
+    if (ok) {
+        ok = (txBindFrame.Privacy == PRIVACY_NONE);
+    }
+#endif
+
     if (ok && do_clock_reset) clock_reset();
 
     sxGetPacketStatus(antenna, &stats);
