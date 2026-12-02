@@ -293,7 +293,7 @@ class Lr20xxDriverCommon : public Lr20xxDriverBase
 //??        SetRegMode(LR20XX_SIMO_USAGE_NORMAL); // Attention: requires DCDC workaround
 
 #ifdef SX_USE_TCXO_VOLTAGE
-        SetTcxoMode(SX_USE_TCXO_VOLTAGE, 64000); // 2 ms // functions correctly only when chip is in Standby RC mode
+        SetTcxoMode(LR20XX_TCXO_SUPPLY_VOLTAGE_1_6V, 64000); // 2 ms // functions correctly only when chip is in Standby RC mode
         ClearErrors(); // XOSC_START_ERR might be raised if e.g. incorrect voltage is chosen, so better clear it
 #endif
 
