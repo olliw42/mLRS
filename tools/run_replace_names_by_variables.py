@@ -8,7 +8,7 @@
 *******************************************************
  run_replace_names_by_variables.py
  goes through STM32CubeIDE configuration files and adapts them as needed to work
- version 23.07.2024
+ version 30.11.2026
 ********************************************************
 '''
 import os
@@ -32,15 +32,18 @@ def call_replace(filename):
 
     # U can use STM32CUBEIDE's PATH Variables(like: WORKSPACE_LOC, PROJECT_LOC ....) in the path
     #content1 = content.replace('C:/Users/Olli/Documents/GitHub/mlrs/mLRS',"WORKSPACE_LOC") #TODO: use a regex
-    content1 = re.sub('[A-Z]:/[\w/]+/mlrs/mLRS',"WORKSPACE_LOC", content)
+##    content1 = re.sub('[A-Z]:/[\w/]+/mlrs/mLRS', "WORKSPACE_LOC", content)
+##    content1 = re.sub('WORKSPACE_LOC', 'C:/Users/Olli/Documents/GitHub/mlrs/mLRS/', content)
+    content1 = re.sub('[A-Z]:/[\w/]+/mlrs/mLRS', 'PARENT-1-PROJECT_LOC', content)
 
     F = open(filename, mode='w')
     F.write(content1)
     F.close()
 
+
 def correct_folders_in_project_files():
     print('----------------------------------------')
-    print(' correct .project and .mxproject files for folders')
+    print(' correct .project files for folders')
     print('----------------------------------------')
     print(mLRSdirectory)
     dirlist = os.listdir(mLRSdirectory)
@@ -51,12 +54,6 @@ def correct_folders_in_project_files():
 
         if os.path.isfile(pf):
             call_replace(pf)
-
-        mxpf = os.path.join(mLRSdirectory,f,'.mxproject')
-        print('  ',mxpf)
-
-        if os.path.isfile(mxpf):
-            call_replace(mxpf)
 
     print('# DONE #')
 
