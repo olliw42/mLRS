@@ -1572,6 +1572,7 @@ STATIC_ASSERT((int)TXCRSF_CMD_MODELID_SET > (int)MBRIDGE_CMD_MAX, "TXCRSF_CMD_xx
 class tTxCrsf : public tSerialBase
 {
   public:
+    using tSerialBase::Init; // tTxCrsf redefines Init(), incompatible with tSerialBase's Init()
     void Init(bool enable_flag, bool crsfbridge_enable_flag) {}
     void Do(void) {}
     bool Update(tRcData* const rc) { return false; }
