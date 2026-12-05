@@ -1,0 +1,3 @@
+# SERIAL1 -> mLRS receiver (Rx Ser Baudrate = 57600)
+SERIAL1_PROTOCOL 2
+SERIAL1_BAUD 57
