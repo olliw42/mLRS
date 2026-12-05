@@ -35,8 +35,13 @@
 // UARTB = serial port
 // UART = output port, SBus or whatever
 // UARTF = debug port
+// MLRS_FEATURE_SERIAL_ON_USB: serial on PB6,PB7 usb plug, debug on PA2,PA3
 
+#ifdef MLRS_FEATURE_SERIAL_ON_USB
+#define UARTB_USE_UART1_PB6PB7 // serial // PB6,PB7 usb plug
+#else
 #define UARTB_USE_UART2_PA2PA3 // serial // PA2,PA3
+#endif
 #define UARTB_BAUD                RX_SERIAL_BAUDRATE
 #define UARTB_USE_TX
 #define UARTB_TXBUFSIZE           RX_SERIAL_TXBUFSIZE
@@ -53,7 +58,11 @@
 //#define UART_RXBUFSIZE            512
 #define OUT_UARTx                 LPUART1 // UART_UARTx is not known yet, so define by hand
 
+#ifdef MLRS_FEATURE_SERIAL_ON_USB
+#define UARTF_USE_UART2_PA2PA3 // debug // PA2,PA3
+#else
 #define UARTF_USE_UART1_PB6PB7 // debug // PB6,PB7 usb plug
+#endif
 #define UARTF_BAUD                115200
 #define UARTF_USE_TX
 #define UARTF_TXBUFSIZE           512
