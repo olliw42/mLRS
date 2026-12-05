@@ -15,7 +15,7 @@
 //-- ESP Receivers
 //-------------------------------------------------------
 
-//-- 868/915 MHz ELRS Generic Devices (SX127x)
+//-- 868/915 MHz ESP Generic Devices (SX127x)
 
 #ifdef RX_ELRS_GENERIC_900_ESP8285
   #define DEVICE_NAME "GENERIC 900"
@@ -59,7 +59,7 @@
   #define FREQUENCY_BAND_915_MHZ_FCC
 #endif
 
-//-- 2.4 GHz ELRS Generic Devices (SX128x)
+//-- 2.4 GHz ESP Generic Devices (SX128x)
 
 #ifdef RX_ELRS_GENERIC_2400_ESP8285
   #define DEVICE_NAME "GENERIC 2400"
@@ -112,7 +112,7 @@
   #define FREQUENCY_BAND_2P4_GHZ
 #endif
 
-//-- 2.4 GHz & 868/915 MHz ELRS Generic Devices (LR1121)
+//-- 2.4 GHz & 868/915 MHz ESP Generic Devices (LR1121)
 
 #ifdef RX_ELRS_GENERIC_LR1121_TD_ESP32
   #define DEVICE_NAME "GENERIC LR1121 TD"
@@ -296,6 +296,15 @@
   #define FREQUENCY_BAND_915_MHZ_FCC
 #endif
 
+#ifdef TX_RADIOMASTER_INTERNAL_TX16SMK3_ESP32
+  #define DEVICE_NAME "RM Int TX16S MK3"
+  #define DEVICE_IS_TRANSMITTER
+  #define DEVICE_HAS_LR11xx
+  #define FREQUENCY_BAND_2P4_GHZ
+  #define FREQUENCY_BAND_868_MHZ
+  #define FREQUENCY_BAND_915_MHZ_FCC
+#endif
+
 #ifdef TX_RADIOMASTER_INTERNAL_GX12_ESP32
   #define DEVICE_NAME "RadioMaster Int GX12"
   #define DEVICE_IS_TRANSMITTER
@@ -310,15 +319,6 @@
   #define DEVICE_IS_TRANSMITTER
   #define DEVICE_HAS_SX128x
   #define FREQUENCY_BAND_2P4_GHZ
-#endif
-
-#ifdef TX_RADIOMASTER_INTERNAL_TX16SMK3_ESP32
-  #define DEVICE_NAME "RM Int TX16S MK3"
-  #define DEVICE_IS_TRANSMITTER
-  #define DEVICE_HAS_LR11xx
-  #define FREQUENCY_BAND_2P4_GHZ
-  #define FREQUENCY_BAND_868_MHZ
-  #define FREQUENCY_BAND_915_MHZ_FCC
 #endif
 
 #ifdef TX_RADIOMASTER_INTERNAL_AX12_ESP32
