@@ -8,7 +8,7 @@
 *******************************************************
  run_copy_st_drivers.py
  copy CMSIS and HAL files to project target folders
- version 21.03.2026
+ version 5.12.2026
 ********************************************************
 '''
 import os
@@ -28,7 +28,7 @@ mLRSdirectory = os.path.join(mLRSProjectdirectory,'mLRS')
 #  def make_dir(path)
 #  def create_clean_dir(directory)
 
-            
+
 def copy_files_in_dir(target, source):
     dirlist = os.listdir(source)
     for f in dirlist:
@@ -73,7 +73,7 @@ from run_make_firmwares import *
 f1xx_hal_files_to_include = []
 for f in MLRS_SOURCES_HAL_STM32F1:
     if '_hal' in f:
-        #print(os.path.basename(f))    
+        #print(os.path.basename(f))
         f1xx_hal_files_to_include.append(os.path.basename(f))
 
 l4xx_hal_files_to_include = []
@@ -220,7 +220,7 @@ def copy_usb_device_library_driver(folder, clean=False, silent=False):
     source = os.path.join(mLRSProjectdirectory,'tools','st-drivers','STM32_USB_Device_Library')
     if not silent: print('src:   ', source)
     if not silent: print('target:', target)
-    
+
     loc = os.path.join('Class','CDC','Inc')
     create_clean_dir(os.path.join(target,loc))
     copy_files_in_dir(os.path.join(target,loc), os.path.join(source,loc))
@@ -244,7 +244,7 @@ def do_for_each_target(clean=False, silent=False, target_folder='', usb=False):
     for f in dirlist:
         if (((target_folder == '') or
              (target_folder[0] != '!' and target_folder in f) or
-             (target_folder[0] == '!' and not target_folder[1:] in f)) and 
+             (target_folder[0] == '!' and not target_folder[1:] in f)) and
              (f[:3] == "rx-" or f[:3] == "tx-")):
 
             print('#############################')
@@ -257,16 +257,17 @@ def do_for_each_target(clean=False, silent=False, target_folder='', usb=False):
             source = os.path.join(mLRSProjectdirectory,'tools','st-drivers','cmsis_core')
             target = os.path.join(mLRSdirectory,f,'Drivers','CMSIS')
             create_clean_dir(target)
-            shutil.copy(os.path.join(source,'LICENSE.txt'), target)
-            
+            #shutil.copy(os.path.join(source,'LICENSE.txt'), target)
+            shutil.copy(os.path.join(source,'LICENSE.md'), target)
+
             if not clean:
                 copy_cmsis_core(f, clean, silent)
                 copy_cmsis_device_driver(f, chip, clean, silent)
                 copy_hal_driver(f, chip, clean, silent)
-            
+
             if f in targets_with_usb_to_include or usb:
                 copy_usb_device_library_driver(f,clean,silent)
-            
+
             #break
             #exit(1)
 

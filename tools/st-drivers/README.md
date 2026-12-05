@@ -33,7 +33,7 @@ In this folder, the files of these sources are included as git submodules:
 - "STM32Cube MCU Components -> STM32Cube CMSIS -> STM32Cube CMSIS Devices" 
 - "STM32Cube MCU Components -> STM32Cube HAL Drivers -> STM32Cube HAL Drivers"
 
-The CMSIS core is not included as git submodule, due to the size of the content in https://github.com/STMicroelectronics/cmsis_core, but by downloading the zip and deleting all unneeded content. Current version: @fe753d6 on Nov 21, 2022
+The CMSIS core is not included as git submodule, due to the size of the content in https://github.com/STMicroelectronics/cmsis_core, but by downloading the zip and deleting all unneeded content. Current version: release 6.4.0, downloaded 5.Dez.2026, @1f0cb46299afcb71934d25ce1763915d407c2a5b
 
 ## USB Device Library ##
 
