@@ -39,8 +39,23 @@ ArduPilot's SITL documentation: https://ardupilot.org/dev/docs/sitl-simulator-so
 
 ## Software ##
 
+On Linux, Python is started with `python3`. On Windows, it is started with `python`. The commands below are given for both.
+
 Install the Python packages:
 
+Linux:
+```
+python3 -m pip install pyserial pymavlink
+```
+or, on distributions which don't allow pip for the system Python (e.g. Ubuntu 23.04 and later), in a virtual environment:
+```
+python3 -m venv ~/mlrs_venv
+~/mlrs_venv/bin/pip install pyserial pymavlink
+source ~/mlrs_venv/bin/activate
+```
+The last command must be repeated in each new terminal before running the scripts.
+
+Windows:
 ```
 python -m pip install pyserial pymavlink
 ```
@@ -75,8 +90,13 @@ The simplest is to connect the GCS directly to the transmitter's serial port, at
 
 Alternatively, serial_udp_router.py makes the link available on UDP ports 14550 and 14551, so that a GCS and the test flight script can be used at the same time:
 
+Linux:
 ```
-python serial_udp_router.py /dev/ttyUSB1
+python3 serial_udp_router.py /dev/ttyUSB1
+```
+
+Windows:
+```
 python serial_udp_router.py COM7
 ```
 
@@ -90,12 +110,14 @@ sitl_test_flight.py does a scripted flight: GUIDED, arm, takeoff to 20 m, fly 70
 
 With serial_udp_router.py running:
 ```
-python sitl_test_flight.py
+python3 sitl_test_flight.py     (Linux)
+python sitl_test_flight.py      (Windows)
 ```
 
 Without router, directly on the Tx serial port (the GCS must not be connected to this port):
 ```
-python sitl_test_flight.py COM7
+python3 sitl_test_flight.py /dev/ttyUSB1     (Linux)
+python sitl_test_flight.py COM7              (Windows)
 ```
 
 ### Notes ###

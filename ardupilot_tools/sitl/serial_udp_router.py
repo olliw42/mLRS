@@ -11,7 +11,7 @@
  works on Linux and Windows
 ********************************************************
 usage:
-  python serial_udp_router.py /dev/ttyUSB1              (Linux)
+  python3 serial_udp_router.py /dev/ttyUSB1             (Linux)
   python serial_udp_router.py COM7 --baud 115200        (Windows)
   default UDP ports are 14550 (GCS) and 14551 (sitl_test_flight.py)
 '''
@@ -23,7 +23,7 @@ import time
 try:
     import serial
 except ImportError:
-    raise SystemExit('pyserial is required: python -m pip install pyserial')
+    raise SystemExit('pyserial is required: python3 -m pip install pyserial (Windows: python -m pip ...)')
 
 
 LOCAL_PORT = 14540

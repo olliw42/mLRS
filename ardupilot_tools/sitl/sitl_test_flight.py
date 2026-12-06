@@ -12,8 +12,8 @@
  works on Linux and Windows, requires pymavlink
 ********************************************************
 usage:
-  python sitl_test_flight.py                          (via serial_udp_router.py, udpin:127.0.0.1:14551)
-  python sitl_test_flight.py COM7 --baud 115200       (directly on the Tx serial port)
+  python3 sitl_test_flight.py                         (Linux, via serial_udp_router.py, udpin:127.0.0.1:14551)
+  python sitl_test_flight.py COM7 --baud 115200       (Windows, directly on the Tx serial port)
 '''
 import argparse
 import math
@@ -23,7 +23,7 @@ import time
 try:
     from pymavlink import mavutil
 except ImportError:
-    raise SystemExit('pymavlink is required: python -m pip install pymavlink')
+    raise SystemExit('pymavlink is required: python3 -m pip install pymavlink (Windows: python -m pip ...)')
 
 ALT = 20.0
 GOTO_N, GOTO_E = 70.0, 70.0

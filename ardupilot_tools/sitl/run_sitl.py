@@ -11,7 +11,7 @@
  downloads the SITL binary and default parameters on first run
 ********************************************************
 usage:
-  python run_sitl.py /dev/ttyUSB0      (Linux)
+  python3 run_sitl.py /dev/ttyUSB0     (Linux)
   python run_sitl.py COM5              (Windows)
   python run_sitl.py -h                (all options)
 '''
