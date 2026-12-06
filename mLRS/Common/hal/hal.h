@@ -81,6 +81,7 @@ In rx-hal files:
 #define DEVICE_HAS_OUT_NORMAL       // board has an OUT port, which supports only normal UART signals
 #define DEVICE_HAS_OUT_INVERTED     // board has an OUT port, which supports only inverted UART signals
 #define DEVICE_HAS_NO_SERIAL        // board has no Serial port
+#define DEVICE_HAS_SERIAL2          // board has a Serial2 port, which can be selected as serial port
 #define DEVICE_HAS_NO_DEBUG         // board has no Debug port
 #define DEVICE_HAS_DEBUG_SWUART     // implement Debug as software UART
 #define DEVICE_HAS_DRONECAN         // board has a DroneCAN port, supporting only classic CAN
@@ -289,6 +290,9 @@ extern "C" { void delay_ms(uint16_t ms); }
 #ifdef DEVICE_IS_RECEIVER
 #if !defined DEVICE_HAS_NO_SERIAL
   #define USE_SERIAL
+#endif
+#if defined DEVICE_HAS_SERIAL2
+  #define USE_SERIAL2
 #endif
 #endif // DEVICE_IS_RECEIVER
 

@@ -256,15 +256,18 @@ void setup_configure_metadata(void)
     SetupMetaData.Rx_OutMode_allowed_mask = 0; // not available, do not display
 #endif
 
-    // Rx SerialPort: "serial,can,canfd"
+    // Rx SerialPort: "serial,can,canfd,serial2"
     SetupMetaData.Rx_SerialPort_allowed_mask = 0; // not available, do not display
 #ifdef USE_SERIAL
-    SetupMetaData.Rx_SerialPort_allowed_mask |= 0b001; // add serial
+    SetupMetaData.Rx_SerialPort_allowed_mask |= 0b0001; // add serial
 #endif
 #ifdef DEVICE_HAS_DRONECAN
-    SetupMetaData.Rx_SerialPort_allowed_mask |= 0b010; // add can
+    SetupMetaData.Rx_SerialPort_allowed_mask |= 0b0010; // add can
 #elif defined DEVICE_HAS_DRONECAN_FD
-    SetupMetaData.Rx_SerialPort_allowed_mask |= 0b110; // add can, canfd
+    SetupMetaData.Rx_SerialPort_allowed_mask |= 0b0110; // add can, canfd
+#endif
+#ifdef USE_SERIAL2
+    SetupMetaData.Rx_SerialPort_allowed_mask |= 0b1000; // add serial2
 #endif
 
     //-- Tx: Receiver setup meta data

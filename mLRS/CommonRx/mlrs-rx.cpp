@@ -17,6 +17,7 @@
 // we set the priorities here to have an overview, SysTick is at 15
 #define CLOCK_IRQ_PRIORITY          10
 #define UARTB_IRQ_PRIORITY          11 // serial
+#define UARTD_IRQ_PRIORITY          11 // serial2
 #define UART_IRQ_PRIORITY           12 // out pin
 #define UARTF_IRQ_PRIORITY          11 // debug
 #define SX_DIO_EXTI_IRQ_PRIORITY    13
@@ -41,6 +42,9 @@
 #include "../modules/esp-lib/esp-spi.h"
 #ifdef USE_SERIAL
 #include "../modules/esp-lib/esp-uartb.h"
+#endif
+#ifdef USE_SERIAL2
+#include "../modules/esp-lib/esp-uartd.h"
 #endif
 #ifdef USE_DEBUG
 #ifdef DEVICE_HAS_DEBUG_SWUART
@@ -74,6 +78,9 @@
 #endif
 #ifdef USE_SERIAL
 #include "../modules/stm32ll-lib/src/stdstm32-uartb.h"
+#endif
+#ifdef USE_SERIAL2
+#include "../modules/stm32ll-lib/src/stdstm32-uartd.h"
 #endif
 #ifdef USE_DEBUG
 #ifdef DEVICE_HAS_DEBUG_SWUART
@@ -159,6 +166,7 @@ void init_hw(void)
     rxclock.Init(Config.frame_rate_ms); // rxclock needs Config, so call after setup_init()
 
     uartb_port.Init();
+    uartd_port.Init();
     dronecan_port.Init();
     Serials.Init(Setup.Rx.SerialPort, Config.SerialBaudrate);
     dronecan.Init(Setup.Rx.SerialPort); // after delay_init() since it needs delay
