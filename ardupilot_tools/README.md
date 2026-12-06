@@ -27,3 +27,7 @@ The script adds five new DataFlash log message types:
 - MLR3: rx_rssi2, rx_snr2, tx_rssi2, tx_snr2, f2
 - MLR4: fr_rate, mode, tx_pwr, rx_pwr
 - MLR5: tx_ser_rate, rx_ser_rate, tx_sen, rx_sen
+
+## SITL Test Bench: sitl/
+
+Scripts to run ArduCopter SITL (software in the loop) with its telemetry port connected to a real mLRS receiver, so that a mLRS link can be tested with a simulated vehicle on the bench. Works on Linux and Windows. See sitl/README.md.
