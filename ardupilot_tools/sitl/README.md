@@ -80,7 +80,7 @@ python run_sitl.py COM5
 
 On the first run, the SITL binary (7 to 11 MB) and ArduPilot's default parameters are downloaded into the folder ~/mlrs_sitl. SITL keeps its parameters in this folder too (eeprom.bin). Use --wipe to reset them, and --update to download a newer SITL binary.
 
-Windows: the SITL binary is the same one that Mission Planner's simulation uses (a Cygwin program). run_sitl.py translates COMn to the Cygwin name /dev/ttyS(n-1). Windows may ask whether to allow network access, which is needed for TCP port 5760.
+Windows: the SITL binary is the same one that Mission Planner's simulation uses (a Cygwin program). run_sitl.py does not pass the COM port to SITL, since the Cygwin SITL can hang in the USB-UART driver when it opens a COM port itself, and the COM port then stays blocked until Windows is restarted. Instead, SITL's SERIAL1 is put on TCP port 5872, and run_sitl.py forwards it to the COM port. Windows may ask whether to allow network access, which is needed for the TCP ports 5760 and 5872.
 
 SITL runs until stopped with Ctrl-C. It does not display anything except some status messages.
 

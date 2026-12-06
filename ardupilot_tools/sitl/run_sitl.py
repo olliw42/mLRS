@@ -20,8 +20,11 @@ import os
 import platform
 import re
 import shutil
+import socket
 import subprocess
 import sys
+import threading
+import time
 import urllib.request
 
 
@@ -33,6 +36,7 @@ WIN_BIN_FILES = [
 ]
 DEFAULT_PARAMS_URL = 'https://raw.githubusercontent.com/ArduPilot/ardupilot/master/Tools/autotest/default_params/copter.parm'
 MLRS_PARAMS = 'sitl_mlrs.parm'
+WIN_SERIAL1_TCP_PORT = 5872 # Windows: SITL SERIAL1 on this TCP port, bridged to the COM port
 
 IS_WINDOWS = platform.system() == 'Windows'
 
@@ -65,16 +69,97 @@ def install(sitl_dir, update):
     return exe
 
 
-def sitl_uart(port):
-    # SITL on Windows is a cygwin program, which names COMn as /dev/ttyS(n-1)
-    if IS_WINDOWS:
-        m = re.fullmatch(r'(?i)com(\d+)', port)
-        if not m:
-            sys.exit(f'error: {port} is not a COM port name, expected e.g. COM5')
-        return f'/dev/ttyS{int(m.group(1)) - 1}'
+def open_com_port(port, baud):
+    # Windows: SITL is a cygwin program. When it opens the COM port itself (--serial1 uart:/dev/ttySn),
+    # it can hang in the USB-UART driver; the process then cannot be terminated, and the COM port
+    # stays blocked until Windows is restarted. We therefore open the COM port here with pyserial,
+    # and connect it to SITL via TCP.
+    if not re.fullmatch(r'(?i)com\d+', port):
+        sys.exit(f'error: {port} is not a COM port name, expected e.g. COM5')
+    try:
+        import serial
+    except ImportError:
+        sys.exit('pyserial is required: python -m pip install pyserial')
+    try:
+        return serial.Serial(port, baud, timeout=0.05, write_timeout=1)
+    except serial.SerialException as e:
+        sys.exit(f'error: {e}')
+
+
+def tcp_serial_bridge(ser, tcp_port, stop):
+    # forwards raw bytes between the SITL TCP port and the serial port, reconnects if needed
+    while not stop.is_set():
+        try:
+            sock = socket.create_connection(('127.0.0.1', tcp_port), timeout=2)
+        except OSError:
+            time.sleep(0.5) # SITL not yet listening
+            continue
+        sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+        sock.settimeout(0.2)
+        lost = threading.Event()
+
+        def serial_to_tcp():
+            while not stop.is_set() and not lost.is_set():
+                data = ser.read(ser.in_waiting or 1)
+                if not data:
+                    continue
+                try:
+                    sock.sendall(data)
+                except OSError:
+                    lost.set()
+
+        t = threading.Thread(target=serial_to_tcp, daemon=True)
+        t.start()
+        while not stop.is_set() and not lost.is_set():
+            try:
+                data = sock.recv(4096)
+            except socket.timeout:
+                continue
+            except OSError:
+                break
+            if not data:
+                break
+            ser.write(data)
+        lost.set()
+        t.join(1)
+        sock.close()
+
+
+def run_linux(cmd, port, args):
     if not os.path.exists(port):
         sys.exit(f'error: {port} not found')
-    return port
+    cmd += ['--serial1', f'uart:{port}:{args.baud}']
+    print(' '.join(cmd), flush=True)
+    try:
+        subprocess.run(cmd, cwd=args.dir)
+    except KeyboardInterrupt:
+        pass
+
+
+def run_windows(cmd, port, args):
+    ser = open_com_port(port, args.baud)
+    cmd += ['--serial1', f'tcp:{WIN_SERIAL1_TCP_PORT}']
+    print(' '.join(cmd), flush=True)
+    print(f'SERIAL1 tcp:{WIN_SERIAL1_TCP_PORT} <-> {port}@{args.baud}', flush=True)
+    stop = threading.Event()
+    sitl = subprocess.Popen(cmd, cwd=args.dir)
+    bridge = threading.Thread(target=tcp_serial_bridge, args=(ser, WIN_SERIAL1_TCP_PORT, stop), daemon=True)
+    bridge.start()
+    try:
+        while sitl.poll() is None:
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        stop.set()
+        if sitl.poll() is None:
+            sitl.terminate()
+            try:
+                sitl.wait(5)
+            except subprocess.TimeoutExpired:
+                sitl.kill()
+        bridge.join(2)
+        ser.close()
 
 
 def main():
@@ -89,18 +174,17 @@ def main():
     parser.add_argument('--wipe', action='store_true', help='wipe the SITL eeprom, i.e. reset all parameters')
     args = parser.parse_args()
 
-    uart = sitl_uart(args.port)
+    if IS_WINDOWS and not re.fullmatch(r'(?i)com\d+', args.port):
+        sys.exit(f'error: {args.port} is not a COM port name, expected e.g. COM5')
     exe = install(args.dir, args.update)
     cmd = [exe, '--model', '+', '--speedup', str(args.speedup), '--home', args.home,
-           '--defaults', f'copter.parm,{MLRS_PARAMS}',
-           '--serial0', 'tcp:5760', '--serial1', f'uart:{uart}:{args.baud}', '-I0']
+           '--defaults', f'copter.parm,{MLRS_PARAMS}', '--serial0', 'tcp:5760', '-I0']
     if args.wipe:
         cmd.append('-w')
-    print(' '.join(cmd), flush=True)
-    try:
-        subprocess.run(cmd, cwd=args.dir)
-    except KeyboardInterrupt:
-        pass
+    if IS_WINDOWS:
+        run_windows(cmd, args.port, args)
+    else:
+        run_linux(cmd, args.port, args)
 
 
 if __name__ == '__main__':
