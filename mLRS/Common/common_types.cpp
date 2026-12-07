@@ -501,7 +501,6 @@ void bindphrase_from_u32(char* const bindphrase, uint32_t bindphrase_u32)
 }
 
 
-
 void power_optstr_from_power_list(char* const Power_optstr, int16_t* const power_list, uint8_t num, uint8_t slen)
 {
     if (slen > 67) slen = 67; // should not happen, but play it safe
