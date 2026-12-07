@@ -11,6 +11,9 @@ mLRS/**/Debug/*
 tools/build3/*
 tools/build/*
 tools/esp-build/*
+tools/linux/build/*
+tools/linux/eeprom.bin
+tools/linux/terrain/
 tools/__pycache__
 mLRS/*/Drivers/CMSIS/Include/*
 mLRS/*/Drivers/CMSIS/Device/ST/*

@@ -14,6 +14,7 @@
 // #define SX_USE_PA_CONFIG_10_DBM
 // #define SX_USE_CRYSTALOSCILLATOR
 // #define SX_USE_REGULATOR_MODE_DCDC
+// #define SX_USE_DIO2_AS_RF_SWITCH
 // #define SX2_USE_CRYSTALOSCILLATOR
 // #define SX2_USE_REGULATOR_MODE_DCDC
 //*******************************************************
@@ -214,7 +215,10 @@ class Sx126xDriverCommon : public Sx126xDriverBase
 
         // set DIO3 as TCXO control
         if (osc_configuration != SX12xx_OSCILLATOR_CONFIG_CRYSTAL) {
-            SetDio3AsTcxoControl(osc_configuration, 250); // set output to 1.6V-3.3V, ask specification of TCXO to maker board
+#ifndef SX_TCXO_STARTUP_TICKS
+            #define SX_TCXO_STARTUP_TICKS  250 // 250 * 15.625 us = 3.9 ms
+#endif
+            SetDio3AsTcxoControl(osc_configuration, SX_TCXO_STARTUP_TICKS); // set output to 1.6V-3.3V, ask specification of TCXO to maker board
         }
 
         // Image calibration per datasheet 9.2.1
@@ -233,7 +237,9 @@ class Sx126xDriverCommon : public Sx126xDriverBase
         // set DIO2 as RF control switching
         // check the RF module if antenna switching is internally connected to DIO2
         // E22-900M rf switching controlled by IO pin of MCU
-        // SetDio2AsRfSwitchControl(SX126X_DIO2_AS_RF_SWITCH);
+#ifdef SX_USE_DIO2_AS_RF_SWITCH
+        SetDio2AsRfSwitchControl(SX126X_DIO2_AS_RF_SWITCH);
+#endif
 
         SetAutoFs(true); // SetRxTxFallbackMode to FS
 
