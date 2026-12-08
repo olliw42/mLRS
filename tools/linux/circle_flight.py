@@ -99,7 +99,8 @@ def main():
 
     pos = None
     ekf = 0
-    deadline = time.time() + 25
+    gps_ok = False
+    deadline = time.time() + 40
     while time.time() < deadline:
         msg = link.recv_match(
             type=["GLOBAL_POSITION_INT", "EKF_STATUS_REPORT", "GPS_RAW_INT", "STATUSTEXT"],
@@ -112,13 +113,16 @@ def main():
             print("status:", msg.text, flush=True)
         elif kind == "EKF_STATUS_REPORT":
             ekf = msg.flags
-        elif kind == "GPS_RAW_INT" and msg.fix_type >= 3 and pos is None:
-            print(f"gps fix {msg.fix_type} sats {msg.satellites_visible}", flush=True)
+        elif kind == "GPS_RAW_INT":
+            gps_ok = msg.fix_type >= 3
+            if gps_ok and pos is None:
+                print(f"gps fix {msg.fix_type} sats {msg.satellites_visible}", flush=True)
         elif kind == "GLOBAL_POSITION_INT":
             pos = msg
+        if pos is not None and gps_ok and (ekf & 0x10):
             break
-    if pos is None:
-        raise SystemExit(f"no position, ekf flags {ekf}")
+    if pos is None or not (ekf & 0x10):
+        raise SystemExit(f"no position, ekf flags 0x{ekf:x}")
     lat = pos.lat / 1e7
     lon = pos.lon / 1e7
     print(f"ready lat {lat:.6f} lon {lon:.6f} ekf 0x{ekf:x}", flush=True)
