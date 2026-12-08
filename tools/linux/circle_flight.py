@@ -123,8 +123,23 @@ def main():
     lon = pos.lon / 1e7
     print(f"ready lat {lat:.6f} lon {lon:.6f} ekf 0x{ekf:x}", flush=True)
 
-    mode(4)
-    time.sleep(1)
+    link.mav.param_set_send(
+        sysid, comp, b"FLTMODE_CH", 0, mavutil.mavlink.MAV_PARAM_TYPE_REAL32,
+    )
+    guided = False
+    msg = None
+    deadline = time.time() + 12
+    while time.time() < deadline:
+        mode(4)
+        msg = link.recv_match(type="HEARTBEAT", blocking=True, timeout=1)
+        if msg is not None and msg.custom_mode == 4:
+            guided = True
+            break
+    if not guided:
+        seen = msg.custom_mode if msg is not None else "none"
+        raise SystemExit(f"stayed in mode {seen}")
+    print("guided", flush=True)
+
     radio.command_long_send(
         sysid, comp, mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM,
         0, 1, 21196, 0, 0, 0, 0, 0,
