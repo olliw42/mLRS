@@ -63,6 +63,22 @@
 #endif
 #include "../Common/hal/esp-timer.h"
 
+#elif defined MLRS_LINUX
+
+#include "../Common/hal/linux/linux-glue.h"
+#include "../modules/stm32ll-lib/src/stdstm32.h"
+#include "../Common/hal/linux/linux-stack.h"
+#include "../Common/hal/linux/linux-trng.h"
+#include "../Common/hal/linux/linux-gpio.h"
+#include "../Common/hal/hal.h"
+#include "../Common/hal/linux/linux-mcu.h"
+#include "../Common/hal/linux/linux-delay.h"
+#include "../Common/hal/linux/linux-eeprom.h"
+#include "../Common/hal/linux/linux-spi.h"
+#include "../Common/hal/linux/linux-uart.h"
+#include "../Common/hal/linux/linux-timer.h"
+#include "../Common/hal/linux/linux-main.h"
+
 #else
 
 #include "../Common/hal/glue.h"
@@ -871,6 +887,11 @@ INITCONTROLLER_END
             espbridge.Tick_ms();
 
             if (!tick_1hz) {
+#ifdef MLRS_LINUX
+                fprintf(stderr, "  %s  rssi %d  lq %u\n",
+                        connected() ? "connected" : "search",
+                        (int)stats.received_rssi, (unsigned)stats.GetReceivedLQ_rc());
+#endif
                 dbg.puts(".");
 /*                dbg.puts("\nTX: ");
                 dbg.puts(u8toBCD_s(stats.GetLQ_serial()));
@@ -925,7 +946,13 @@ INITCONTROLLER_END
         IF_ANTENNA2(sx2.SetToRx());
         link_state = LINK_STATE_RECEIVE_WAIT;
         link_rx1_status = link_rx2_status = RX_STATUS_NONE;
+#ifdef MLRS_LINUX
+        // SetToRx takes milliseconds, and the reply can raise DIO1 before
+        // we get here. Dropping irq_pending would throw that frame away.
+        irq_status = irq2_status = 0;
+#else
         irq_pending = irq_status = irq2_status = 0;
+#endif
         DBG_MAIN_SLIM(dbg.puts("r");)
         break;
     }//end of switch(link_state)

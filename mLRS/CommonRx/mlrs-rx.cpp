@@ -57,6 +57,24 @@
 #include "../Common/hal/esp-powerup.h"
 #include "../Common/hal/esp-rxclock.h"
 
+#elif defined MLRS_LINUX
+
+#include "../Common/hal/linux/linux-glue.h"
+#include "../modules/stm32ll-lib/src/stdstm32.h"
+#include "../Common/hal/linux/linux-stack.h"
+#include "../Common/hal/linux/linux-trng.h"
+#include "../Common/hal/linux/linux-gpio.h"
+#include "../Common/hal/hal.h"
+#include "../Common/hal/linux/linux-mcu.h"
+#include "../Common/hal/linux/linux-delay.h"
+#include "../Common/hal/linux/linux-eeprom.h"
+#include "../Common/hal/linux/linux-spi.h"
+#include "../Common/hal/linux/linux-uart.h"
+#include "../Common/hal/linux/linux-timer.h"
+#include "../Common/hal/linux/linux-powerup.h"
+#include "../Common/hal/linux/linux-rxclock.h"
+#include "../Common/hal/linux/linux-main.h"
+
 #else
 
 #include "../Common/hal/glue.h"
@@ -669,6 +687,11 @@ INITCONTROLLER_END
         dronecan.Tick_ms();
 
         if (!tick_1hz) {
+#ifdef MLRS_LINUX
+            fprintf(stderr, "  %s  rssi %d  lq %u\n",
+                    connected() ? "connected" : "search",
+                    (int)stats.last_rssi1, (unsigned)stats.GetLQ_rc());
+#endif
             dbg.puts(".");
 /*            dbg.puts("\nRX: ");
             dbg.puts(u8toBCD_s(stats.GetLQ_rc())); dbg.putc(',');
