@@ -313,6 +313,10 @@ uint8_t uartb_has_systemboot(void) { return 0; }
 
 void uartc_init(void)
 {
+    // runs again after a parameter store; keep the first pty
+    static bool opened = false;
+    if (opened) return;
+    opened = true;
     linux_port_open(&linux_port_c, "cli   ", linux_config.cli_spec, TX_COM_BAUDRATE);
 }
 uint16_t uartc_tx_notfull(void) { return linux_port_notfull(&linux_port_c); }

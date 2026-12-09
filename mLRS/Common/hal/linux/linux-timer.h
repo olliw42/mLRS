@@ -73,6 +73,12 @@ static void* linux_millis_thread(void*)
 
 static void systick_millis_init(void)
 {
+    // init_hw() runs again after a parameter store (GOTO_RESTARTCONTROLLER).
+    // A second thread would make uwTick count at 2 kHz and the Tx frame
+    // clock run twice as fast, so the link never syncs.
+    static bool started = false;
+    if (started) return;
+    started = true;
     pthread_t thread;
     pthread_create(&thread, nullptr, linux_millis_thread, nullptr);
 }
