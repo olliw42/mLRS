@@ -100,7 +100,7 @@ Note: Some "high-level" features are set for each device in the device_conf.h fi
 
 
 // these are frequently needed in the hal
-#if !(defined ESP8266 || defined ESP32)
+#if !(defined ESP8266 || defined ESP32 || defined MLRS_RP2350)
 extern "C" { void delay_us(uint32_t us); }
 extern "C" { void delay_ms(uint16_t ms); }
 #endif
@@ -275,6 +275,15 @@ extern "C" { void delay_ms(uint16_t ms); }
 
 #if defined ESP8266 || defined ESP32
 #include "esp/esp-hal.h"
+#endif
+
+
+//-------------------------------------------------------
+// RP2350 Boards
+//-------------------------------------------------------
+
+#if defined TX_PICO2_CORE2021 || defined RX_PICO2_CORE2021
+#include "rp2350/rp-hal-pico2-core2021.h"
 #endif
 
 
@@ -456,7 +465,7 @@ extern "C" { void delay_ms(uint16_t ms); }
 
 //-- MCU dependent
 
-#if defined STM32G4 || defined ESP32
+#if defined STM32G4 || defined ESP32 || defined MLRS_RP2350
   #define USE_PRIVACY
 #endif
 

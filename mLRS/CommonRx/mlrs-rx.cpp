@@ -57,6 +57,21 @@
 #include "../Common/hal/esp-powerup.h"
 #include "../Common/hal/esp-rxclock.h"
 
+#elif defined MLRS_RP2350
+
+#include "../Common/hal/rp2350/rp-glue.h"
+#include "../modules/stm32ll-lib/src/stdstm32.h"
+#include "../Common/hal/rp2350/rp-peripherals.h"
+#include "../Common/hal/hal.h"
+#include "../Common/hal/rp2350/rp-eeprom.h"
+#include "../Common/hal/rp2350/rp-spi.h"
+#include "../Common/hal/rp2350/rp-uart.h"
+#ifdef USE_SERIAL2
+#include "../Common/hal/rp2350/rp-uartd.h"
+#endif
+#include "../Common/hal/rp2350/rp-timer.h"
+#include "../Common/hal/rp2350/rp-rxclock.h"
+
 #else
 
 #include "../Common/hal/glue.h"
