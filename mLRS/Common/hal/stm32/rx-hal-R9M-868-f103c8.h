@@ -28,6 +28,8 @@
 #define CLOCK_IRQHandler          TIM2_IRQHandler
 //#define CLOCK_IRQ_PRIORITY        10
 
+#define WDG_FORCE_DISABLED        // disable to avoid conflicts with a bootloader
+
 
 //-- UARTS
 // UARTB = serial port

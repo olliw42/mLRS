@@ -36,6 +36,8 @@
 #define MICROS_TIMx               TIM3
 #define MICROS_TIM_NAMEPREFIX     TIM3_
 
+#define WDG_FORCE_DISABLED        // disable to avoid conflicts with a bootloader
+
 
 //-- UARTS
 // UARTB = serial port
