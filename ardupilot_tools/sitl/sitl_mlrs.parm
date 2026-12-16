@@ -1,0 +1,4 @@
+# SERIAL1 is connected to the mLRS receiver
+# baudrate must match the receiver's 'Rx Ser Baudrate'
+SERIAL1_PROTOCOL 2
+SERIAL1_BAUD 57
