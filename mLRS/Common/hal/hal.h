@@ -279,6 +279,15 @@ extern "C" { void delay_ms(uint16_t ms); }
 
 
 //-------------------------------------------------------
+// Linux
+//-------------------------------------------------------
+
+#if defined TX_LINUX_SX1262 || defined RX_LINUX_SX1262
+#include "linux/hal-linux-sx1262.h"
+#endif
+
+
+//-------------------------------------------------------
 // Derived Defines
 // The "derived" defines digest DEVICE_HAS_XXX defines and set USE_XXX defines based on them.
 //-------------------------------------------------------

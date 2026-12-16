@@ -403,6 +403,27 @@ The default selection of frequency bands can be overruled by feature defines.
 
 
 //-------------------------------------------------------
+// Linux
+//-------------------------------------------------------
+
+#ifdef TX_LINUX_SX1262
+  #define DEVICE_NAME "Linux SX1262 TX"
+  #define DEVICE_IS_TRANSMITTER
+  #define DEVICE_HAS_SX126x
+  #define DEVICE_HAS_NO_LED
+  #define FREQUENCY_BAND_868_MHZ
+#endif
+
+#ifdef RX_LINUX_SX1262
+  #define DEVICE_NAME "Linux SX1262 RX"
+  #define DEVICE_IS_RECEIVER
+  #define DEVICE_HAS_SX126x
+  #define DEVICE_HAS_NO_LED
+  #define FREQUENCY_BAND_868_MHZ
+#endif
+
+
+//-------------------------------------------------------
 // MLRS Feature Defines
 //-------------------------------------------------------
 // should go somewhere else !?

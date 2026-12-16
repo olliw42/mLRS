@@ -106,7 +106,12 @@ void setup_configure_metadata(void)
     #define MODE_DEFAULT  MODE_50HZ
 #elif defined DEVICE_HAS_SX126x
     SetupMetaData.Mode_allowed_mask = 0b010110; // 31 Hz, 19 Hz, FSK
+#ifdef MLRS_LINUX
+    // 31 Hz airtime plus the TCXO startup does not leave a reply slot.
+    #define MODE_DEFAULT  MODE_19HZ
+#else
     #define MODE_DEFAULT  MODE_31HZ
+#endif
 #elif defined DEVICE_HAS_SX127x
     SetupMetaData.Mode_allowed_mask = 0b100000; // 19 Hz 7x, not editable
     #define MODE_DEFAULT  MODE_19HZ_7X
@@ -1073,7 +1078,7 @@ void setup_configure_config_crypto(void)
 
     mcu_uid(Config.Uid);
 #if defined DEVICE_IS_TRANSMITTER && \
-    (defined STM32G4 || defined STM32WL || defined ESP32) // trng is available, note, must match Privacy_allowed_mask
+    (defined STM32G4 || defined STM32WL || defined ESP32 || defined MLRS_LINUX) // trng is available, note, must match Privacy_allowed_mask
     // trng_get32() can return UINT32_MAX, so give it few chances, but terminate
     // if either is invalid and Privacy > 0, then we have a serious issue, system should fail to connect
     for (uint8_t i = 0; i < 4; i++) {
