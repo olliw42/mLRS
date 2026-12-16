@@ -1,0 +1,11 @@
+# ArduCopter SITL on the mLRS receiver (Pico 2 Rx, UART0 via the debug probe UART)
+SERIAL1_PROTOCOL 2
+SERIAL1_BAUD 57
+# no RC transmitter on the bench: allow arming and flying from GUIDED/CIRCLE without RC
+FS_THR_ENABLE 0
+FS_GCS_ENABLE 0
+ARMING_CHECK 0
+FLTMODE_CH 0
+CIRCLE_RADIUS 2000
+CIRCLE_RATE 20
+DISARM_DELAY 2
