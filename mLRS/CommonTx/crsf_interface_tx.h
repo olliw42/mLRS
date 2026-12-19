@@ -287,8 +287,8 @@ class tTxCrsf : public tPin5BridgeBase, public tSerialBase
     union {
         tCrsfMbEnvelope mb;           // 0xEA, len, 0x82, 0x66
         tCrsfMavlinkEnvelope mavlink; // 0xEA, len, 0xAA
-        bool is_mavenv;
     } crsf_envelope_out;
+    bool crsf_envelope_out_is_mavenv;
     uint8_t crsf_envelope_out_sequence;
     uint32_t crsf_envelope_out_tlast_ms;
 
@@ -575,7 +575,7 @@ void tTxCrsf::Init(bool enable_flag, bool crsfbridge_enable_flag)
 
     put_chunkfifo.Init();
     get_fifo.Init();
-    crsf_envelope_out.is_mavenv = false;
+    crsf_envelope_out_is_mavenv = false;
     crsf_envelope_out_sequence = 0;
     crsf_envelope_out_tlast_ms = 0;
 
@@ -632,14 +632,14 @@ void tTxCrsf::Do(void)
         // since we don't do crc check, let's check consistency of len and data_size, data_size is at frame.payload[2]
         if ((frame.len == frame.payload[2] + 5) && (frame.payload[2] <= CRSF_MB_ENVELOPE_DATA_LEN_MAX)) {
             get_fifo.PutBuf(&frame.payload[3], frame.payload[2]);
-            crsf_envelope_out.is_mavenv = false;
+            crsf_envelope_out_is_mavenv = false;
         }
     } else
     if (crsfbridge_enabled && frame.frame_id == CRSF_FRAME_ID_MAVLINK_ENVELOPE) {
         // since we don't do crc check, let's check consistency of len and data_size, data_size is at frame.payload[1]
         if ((frame.len == frame.payload[1] + 4) && (frame.payload[1] <= CRSF_MAVLINK_ENVELOPE_DATA_LEN_MAX)) {
             get_fifo.PutBuf(&frame.payload[2], frame.payload[1]);
-            crsf_envelope_out.is_mavenv = true;
+            crsf_envelope_out_is_mavenv = true;
         }
     } else
     if (frame.address == CRSF_OPENTX_SYNC && frame.frame_id == CRSF_FRAME_ID_PING_DEVICES) { // len = 4
@@ -847,7 +847,7 @@ uint8_t len;
 
     // CRSF envelope
     if (crsfbridge_enabled && put_chunkfifo.Get(&_chunk)) {
-        if (!crsf_envelope_out.is_mavenv) {
+        if (!crsf_envelope_out_is_mavenv) {
             crsf_envelope_out.mb.cmd = CRSF_MB_ENVELOPE_CMD;
             crsf_envelope_out.mb.seq = crsf_envelope_out_sequence;
             crsf_envelope_out.mb.protocol = _chunk.protocol;
