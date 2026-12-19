@@ -205,21 +205,11 @@ void rfpower_calc(int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm, 
     // 20 dBm  2020,2020
     // 30 dBm  2700,2700
     uint32_t voltage1_mV, voltage2_mV;
-    if (power_dbm > 28) {
-        voltage1_mV = 2250;
-        *actual_power_dbm = 30;
-    } else if (power_dbm > 22) {
-        voltage1_mV = 2130;
-        *actual_power_dbm = 27;
-    } else if (power_dbm > 18) {
-        voltage1_mV = 2020;
-        *actual_power_dbm = 20;
-    } else if (power_dbm > 5) {
-        voltage1_mV = 1930;
-        *actual_power_dbm = 10;
-    } else {
-        voltage1_mV = 1800;
-        *actual_power_dbm = -15;
+    if        (power_dbm >= POWER_30_DBM) {  voltage1_mV = 2250;  *actual_power_dbm =  30;
+    } else if (power_dbm >= POWER_27_DBM) {  voltage1_mV = 2130;  *actual_power_dbm =  27;
+    } else if (power_dbm >= POWER_20_DBM) {  voltage1_mV = 2020;  *actual_power_dbm =  20;
+    } else if (power_dbm >= POWER_10_DBM) {  voltage1_mV = 1930;  *actual_power_dbm =  10;
+    } else                                {  voltage1_mV = 1800;  *actual_power_dbm = -15;
     }
 
     voltage2_mV = voltage1_mV;
