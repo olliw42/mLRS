@@ -256,7 +256,6 @@ class tTxCrsf : public tPin5BridgeBase, public tSerialBase
     tFifo<char,TX_CRSFBRIDGE_RXBUFSIZE> get_fifo;
 
     typedef struct {
-        uint8_t protocol;
         uint8_t chunk;
         uint8_t chunks_total;
         uint8_t len;
@@ -265,38 +264,58 @@ class tTxCrsf : public tPin5BridgeBase, public tSerialBase
 
     tFifo<tCrsfEnvChunk,8> put_chunkfifo; // size must be 2^N! can hold only N-1 => 7 * 57 = 399
     tCrsfEnvChunk _chunk; // used by chunkfifo_putbuf() and
-
-    // CRSF_MB_ENVELOPE_DATA_LEN_MAX: 57
-    // CRSF_MAVLINK_ENVELOPE_DATA_LEN_MAX: 58
-    void chunkfifo_putbuf(uint8_t* const buf, uint16_t len)
-    {
-        if (len == 0 || len > 7*57) return; // nothing to do or too big, so skip entirely
-        _chunk.protocol = CRSF_MBENVELOPE_PROTOCOL_UNKNOWN; // TODO
-        _chunk.chunks_total = (len + 56) / 57;
-        if (!put_chunkfifo.HasSpace(_chunk.chunks_total)) return; // not enough space
-        uint16_t ofs = 0;
-        for (_chunk.chunk = 0; _chunk.chunk < _chunk.chunks_total; _chunk.chunk++) {
-            _chunk.len = (len > 57) ? 57 : len;
-            memcpy(_chunk.buf, buf + ofs, _chunk.len);
-            put_chunkfifo.Put(_chunk);
-            ofs += _chunk.len;
-            len -= _chunk.len;
-        }
-    }
+    void chunkfifo_putbuf(uint8_t* const buf, uint16_t len);
+    uint8_t crsf_envelop_out_protocol(void);
 
     union {
         tCrsfMbEnvelope mb;           // 0xEA, len, 0x82, 0x66
         tCrsfMavlinkEnvelope mavlink; // 0xEA, len, 0xAA
     } crsf_envelope_out;
-    bool crsf_envelope_out_is_mavenv;
     uint8_t crsf_envelope_out_sequence;
     uint32_t crsf_envelope_out_tlast_ms;
+    bool crsf_envelope_out_use_mavenv;
 
     // momentarily for debug, detect discarded bytes
 #ifdef USE_DEBUG
     uint16_t discarded = 0;
 #endif
 };
+
+
+//-------------------------------------------------------
+// Chunk Fifo
+// CRSF_MB_ENVELOPE_DATA_LEN_MAX: 57
+// CRSF_MAVLINK_ENVELOPE_DATA_LEN_MAX: 58
+
+void tTxCrsf::chunkfifo_putbuf(uint8_t* const buf, uint16_t len)
+{
+    if (len == 0 || len > 7*57) return; // nothing to do or too big, so skip entirely
+    _chunk.chunks_total = (len + 56) / 57;
+    if (!put_chunkfifo.HasSpace(_chunk.chunks_total)) return; // not enough space
+    uint16_t ofs = 0;
+    for (_chunk.chunk = 0; _chunk.chunk < _chunk.chunks_total; _chunk.chunk++) {
+        _chunk.len = (len > 57) ? 57 : len;
+        memcpy(_chunk.buf, buf + ofs, _chunk.len);
+        put_chunkfifo.Put(_chunk);
+        ofs += _chunk.len;
+        len -= _chunk.len;
+    }
+}
+
+
+// let's try to work out the protocol
+// this is correct when the receiver has connected and rx is available
+// however, before that we guess from last store
+uint8_t tTxCrsf::crsf_envelop_out_protocol(void)
+{
+    if (SERIAL_LINK_MODE_IS_MAVLINK(Setup.Rx.SerialLinkMode)) {
+        return CRSF_MBENVELOPE_PROTOCOL_MAVLINK;
+    }
+    if (SERIAL_LINK_MODE_IS_MSP(Setup.Rx.SerialLinkMode)) {
+        return crsf_envelope_out.mb.protocol = CRSF_MBENVELOPE_PROTOCOL_MSP;
+    }
+    return CRSF_MBENVELOPE_PROTOCOL_UNKNOWN;
+}
 
 
 //-------------------------------------------------------
@@ -575,9 +594,9 @@ void tTxCrsf::Init(bool enable_flag, bool crsfbridge_enable_flag)
 
     put_chunkfifo.Init();
     get_fifo.Init();
-    crsf_envelope_out_is_mavenv = false;
     crsf_envelope_out_sequence = 0;
     crsf_envelope_out_tlast_ms = 0;
+    crsf_envelope_out_use_mavenv = false;
 
     uart_rx_callback_ptr = &crsf_pin5_rx_callback;
     uart_tc_callback_ptr = &crsf_pin5_tc_callback;
@@ -632,14 +651,14 @@ void tTxCrsf::Do(void)
         // since we don't do crc check, let's check consistency of len and data_size, data_size is at frame.payload[2]
         if ((frame.len == frame.payload[2] + 5) && (frame.payload[2] <= CRSF_MB_ENVELOPE_DATA_LEN_MAX)) {
             get_fifo.PutBuf(&frame.payload[3], frame.payload[2]);
-            crsf_envelope_out_is_mavenv = false;
+            crsf_envelope_out_use_mavenv = false;
         }
     } else
     if (crsfbridge_enabled && frame.frame_id == CRSF_FRAME_ID_MAVLINK_ENVELOPE) {
         // since we don't do crc check, let's check consistency of len and data_size, data_size is at frame.payload[1]
         if ((frame.len == frame.payload[1] + 4) && (frame.payload[1] <= CRSF_MAVLINK_ENVELOPE_DATA_LEN_MAX)) {
             get_fifo.PutBuf(&frame.payload[2], frame.payload[1]);
-            crsf_envelope_out_is_mavenv = true;
+            crsf_envelope_out_use_mavenv = true;
         }
     } else
     if (frame.address == CRSF_OPENTX_SYNC && frame.frame_id == CRSF_FRAME_ID_PING_DEVICES) { // len = 4
@@ -847,10 +866,10 @@ uint8_t len;
 
     // CRSF envelope
     if (crsfbridge_enabled && put_chunkfifo.Get(&_chunk)) {
-        if (!crsf_envelope_out_is_mavenv) {
+        if (!crsf_envelope_out_use_mavenv) {
             crsf_envelope_out.mb.cmd = CRSF_MB_ENVELOPE_CMD;
             crsf_envelope_out.mb.seq = crsf_envelope_out_sequence;
-            crsf_envelope_out.mb.protocol = _chunk.protocol;
+            crsf_envelope_out.mb.protocol = crsf_envelop_out_protocol();
             crsf_envelope_out.mb.first = (_chunk.chunk == 0) ? 1 : 0;
             crsf_envelope_out.mb.data_size = _chunk.len; // len is sanitized by chunk fifo
             memcpy(crsf_envelope_out.mb.data, _chunk.buf, _chunk.len);
