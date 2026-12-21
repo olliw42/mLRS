@@ -63,6 +63,10 @@ typedef enum
 #define __REV(x)    __builtin_bswap32(x)
 
 
+void wdg_init(void) {}
+void wdg_refresh(void) {}
+
+
 // setup(), loop() streamlining between Arduino/STM code
 static uint8_t restart_controller = 0;
 void setup() {}

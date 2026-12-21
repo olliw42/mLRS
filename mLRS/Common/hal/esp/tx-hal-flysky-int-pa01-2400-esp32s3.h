@@ -117,6 +117,7 @@ IRAM_ATTR bool button_pressed(void) { return false; }
 
 
 //-- LEDs
+
 #define LED_RED                   IO_P3
 
 void leds_init(void)
@@ -127,6 +128,7 @@ void leds_init(void)
 IRAM_ATTR void led_red_off(void) { gpio_low(LED_RED); }
 IRAM_ATTR void led_red_on(void) { gpio_high(LED_RED); }
 IRAM_ATTR void led_red_toggle(void) { gpio_toggle(LED_RED); }
+
 
 //-- Cooling Fan
 
@@ -155,6 +157,7 @@ IRAM_ATTR void fan_set_power(int8_t power_dbm)
 
 
 //-- ESP32C3 Wifi Bridge
+
 #define ESP_RESET                 IO_P34 // backpack_en
 #define ESP_GPIO0                 IO_P15 // backpack_boot inverted?
 #define ESP_BOOTPIN               IO_P0  // will always be IO_P0
@@ -177,7 +180,9 @@ IRAM_ATTR void esp_reset_low(void) { gpio_low(ESP_RESET); }
 IRAM_ATTR void esp_gpio0_high(void) { gpio_low(ESP_GPIO0); }
 IRAM_ATTR void esp_gpio0_low(void) { gpio_high(ESP_GPIO0); }
 
+
 //-- POWER
+
 #define POWER_GAIN_DBM            24 // gain of a PA stage if present
 #define POWER_SX1280_MAX          SX1280_POWER_6_DBM  // maximum allowed sx power
 #define POWER_USE_DEFAULT_RFPOWER_CALC

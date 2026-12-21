@@ -13,7 +13,7 @@
 -- Tables are less efficient memory and cpu wise, but are being used to avoid the 200 local limit.
 
 local VERSION = {
-    script = '2026-10-10', -- add a '.01' if needed for the day
+    script = '2026-12-07', -- add a '.01' if needed for the day
     required_tx_version_int = 10303,  -- 'v1.3.03'
     required_rx_version_int = 10303,  -- 'v1.3.03'
 }
@@ -26,10 +26,10 @@ local paramLoadDeadTime_10ms = 300 -- 150 was a bit too short, also 200 was too 
 ----------------------------------------------------------------------
 -- Screen
 ----------------------------------------------------------------------
--- TX16, T16, etc.:    480 x 272
--- T15, TX15:          480 x 320
--- PA01:               320 x 240
+-- TX16, T16, etc.:    480 x 272 -- this is the default
 -- TX16MK3:            800 x 480
+-- TX15, T15:          480 x 320
+-- GX10, PA01:         320 x 240
 
 local THEME = {
     screenSize = nil,
@@ -41,12 +41,13 @@ local THEME = {
 }
 
 local LAYOUT = {
-    page_N1 = 9, -- number of options displayed in left column
-    page_N = 18, -- number of options displayed on page, should be just 2 * page_N1
     W = LCD_W,
     W_HALF = LCD_W / 2,
     DY = 21, -- default line distance
-    -- parameter names & values
+    -- parameters on edit pages, rows&columns, names & values
+    PARAM_N1 = 9, -- number of options displayed in left column
+    PARAM_N = 18, -- number of options displayed on page, should be just 2 * PARAM_N1
+    PARAM_DY = 21,
     PARAM_VALUE_DX = 135,
     PARAM_RIGHT_X = 270,
     -- popup box, location of popup box
@@ -54,12 +55,15 @@ local LAYOUT = {
     POPUP_Y = 76,
     POPUP_W = 320,
     POPUP_H = 80,
-    -- warning box, location of setup layout issue warning box in info section
-    WARN_X = 30, -- LCD_W/2-210
-    WARN_W = 420,
-    WARN_H = 50,
+    -- main page header section
+    HEAD_X = 35,
+    HEAD_DY = 16,
     -- main page common parameters
     COMMON_Y = 95,
+    COMMON_LEFT_VALUE_X = 135, -- PARAM_VALUE_DX
+    COMMON_LEFT_EXTRA_DX = 60,
+    COMMON_RIGHT_X = 270, -- PARAM_RIGHT_X
+    COMMON_RIGHT_VALUE_X = 270 + 135, -- PARAM_RIGHT_X + PARAM_VALUE_DX
     -- main page buttons, location of menu buttons on main page
     BUTTONS_Y = 171,
     EDIT_TX_X = 10,
@@ -75,50 +79,67 @@ local LAYOUT = {
     INFO_LEFT_VAL_X = 140,
     INFO_RIGHT_X = 10 + LCD_W / 2, -- W_HALF,
     INFO_RIGHT_VALUE_X = 140 + LCD_W / 2, -- W_HALF,
+    -- info warning box, location of setup layout issue warning box in info section, y = INFO_Y
+    WARN_X = 30,
+    WARN_W = 420,
+    WARN_H = 50,
 }
 
 local function setupScreen()
     THEME.screenSize = LCD_W * 1000 + LCD_H
     if THEME.screenSize == 800480 then -- 800x480, TX16SMK3
-        LAYOUT.page_N1 = 14
-        LAYOUT.page_N = 2 * LAYOUT.page_N1
+        LAYOUT.PARAM_N1 = 14
+        LAYOUT.PARAM_N = 2 * LAYOUT.PARAM_N1
         LAYOUT.DY = 28 -- default line distance
-        LAYOUT.PARAM_VALUE_DX = 135 + 50
-        LAYOUT.PARAM_RIGHT_X = 270 + 100
+        LAYOUT.PARAM_DY = 28
+        LAYOUT.PARAM_VALUE_DX = 200
+        LAYOUT.PARAM_RIGHT_X = 400
         LAYOUT.POPUP_W = 640
         LAYOUT.POPUP_H = 100
-        LAYOUT.WARN_W = 740
-        LAYOUT.WARN_H = 65
+        LAYOUT.HEAD_X = 40
+        LAYOUT.HEAD_DY = 19
         LAYOUT.COMMON_Y = 95 + 20
+        LAYOUT.COMMON_LEFT_VALUE_X = 200
+        LAYOUT.COMMON_LEFT_EXTRA_DX = 100
+        LAYOUT.COMMON_RIGHT_X = 400
+        LAYOUT.COMMON_RIGHT_VALUE_X = 575
         LAYOUT.BUTTONS_Y = 171 + 45
         LAYOUT.INFO_Y = 210 + 60
         LAYOUT.INFO_DY = 28
-    elseif THEME.screenSize == 320240 then -- 320x240, PA01
-        LAYOUT.page_N1 = 7
-        LAYOUT.page_N = 7 -- single column
+        LAYOUT.WARN_W = 740
+        LAYOUT.WARN_H = 65
+    elseif THEME.screenSize == 480320 then -- 480x320, TX15, T15
+        LAYOUT.PARAM_N1 = 11
+        LAYOUT.PARAM_N = 2 * LAYOUT.PARAM_N1
+    elseif THEME.screenSize == 320240 then -- 320x240, GX10, PA01
+        LAYOUT.DY = 19
+        LAYOUT.PARAM_N1 = 8
+        LAYOUT.PARAM_N = 8 -- single column
+        LAYOUT.PARAM_DY = 19
         LAYOUT.POPUP_X = 10
         LAYOUT.POPUP_W = 300
-        LAYOUT.WARN_X = 10
-        LAYOUT.WARN_W = 300
+        LAYOUT.HEAD_DY = 14
+        LAYOUT.COMMON_Y = 88
+        LAYOUT.COMMON_LEFT_VALUE_X = 98
+        LAYOUT.COMMON_RIGHT_X = 203
+        LAYOUT.COMMON_RIGHT_VALUE_X = 268
         LAYOUT.BUTTONS_Y = 158
-        LAYOUT.EDIT_TX_X = 2
-        LAYOUT.EDIT_RX_X = 66
+        LAYOUT.EDIT_RX_X = 70
         LAYOUT.SAVE_X = 130
         LAYOUT.RELOAD_X = 175
-        LAYOUT.BIND_X = 234
-        LAYOUT.TOOLS_X = 277
-        LAYOUT.INFO_Y = 180
+        LAYOUT.BIND_X = 232
+        LAYOUT.TOOLS_X = 275
+        LAYOUT.INFO_Y = 185
         LAYOUT.INFO_DY = 15
         LAYOUT.INFO_LEFT_X = 10
         LAYOUT.INFO_LEFT_VAL_X = 90
         LAYOUT.INFO_RIGHT_X = 165
         LAYOUT.INFO_RIGHT_VALUE_X = 245
-    elseif THEME.screenSize == 480320 then -- 480x320, T15
-        LAYOUT.page_N1 = 11
-        LAYOUT.page_N = 2 * LAYOUT.page_N1
+        LAYOUT.WARN_X = 10
+        LAYOUT.WARN_W = 300
     else
-        LAYOUT.page_N1 = 9
-        LAYOUT.page_N = 2 * LAYOUT.page_N1
+        LAYOUT.PARAM_N1 = 9
+        LAYOUT.PARAM_N = 2 * LAYOUT.PARAM_N1
     end
 end
 
@@ -203,8 +224,16 @@ local charSize = {
 }
 
 local function getCharWidth(c)
-    if charSize[c] == nil then return 10 end
-    return charSize[c]
+    local size = 10
+    if charSize[c] ~= nil then size = charSize[c] end
+    if THEME.screenSize == 800480 then
+        if size > 9 then size = size + 2 end
+        size = size + 1
+    elseif THEME.screenSize == 320240 then
+        if size > 14 then size = size - 3 elseif size > 9 then size = size - 2 end
+        size = size - 1
+    end
+    return size
 end
 
 
@@ -1068,7 +1097,7 @@ local function drawPageEdit(page_str)
     local y0 = y
 
     if CURSOR.idx < CURSOR.top_idx then CURSOR.top_idx = CURSOR.idx end
-    if CURSOR.idx >= CURSOR.top_idx + LAYOUT.page_N then CURSOR.top_idx = CURSOR.idx - LAYOUT.page_N + 1 end
+    if CURSOR.idx >= CURSOR.top_idx + LAYOUT.PARAM_N then CURSOR.top_idx = CURSOR.idx - LAYOUT.PARAM_N + 1 end
 
     local idx = 0
     CURSOR.param_cnt = 0
@@ -1077,13 +1106,13 @@ local function drawPageEdit(page_str)
         if p ~= nil and string.sub(p.name,1,2) == page_str and p.allowed_mask > 0 then
         local name = string.sub(p.name, 4)
 
-        if idx >= CURSOR.top_idx and idx < CURSOR.top_idx + LAYOUT.page_N then
+        if idx >= CURSOR.top_idx and idx < CURSOR.top_idx + LAYOUT.PARAM_N then
             local shifted_idx = idx - CURSOR.top_idx
 
-            y = y0 + shifted_idx * LAYOUT.DY
+            y = y0 + shifted_idx * LAYOUT.PARAM_DY
 
             local xofs = 10
-            if shifted_idx >= LAYOUT.page_N1 then y = y - LAYOUT.page_N1 * LAYOUT.DY; xofs = LAYOUT.PARAM_RIGHT_X end
+            if shifted_idx >= LAYOUT.PARAM_N1 then y = y - LAYOUT.PARAM_N1 * LAYOUT.PARAM_DY; xofs = LAYOUT.PARAM_RIGHT_X end
 
             lcd.drawText(xofs, y, name, THEME.textColor)
             if p.typ < MBRIDGE_PARAM_TYPE.LIST then
@@ -1107,8 +1136,8 @@ local function drawPageEdit(page_str)
         --lcd.drawFilledTriangle(x_mid-6, y_base, x_mid+6, y_base, x_mid, y_base-6, THEME.textColor)
         drawFilledTriangle(x_mid-6, y_base, x_mid+6, y_base, x_mid, y_base-6, THEME.textColor)
     end
-    if CURSOR.param_cnt > CURSOR.top_idx + LAYOUT.page_N then
-        local y_base = y0 + LAYOUT.page_N1 * LAYOUT.DY + 4
+    if CURSOR.param_cnt > CURSOR.top_idx + LAYOUT.PARAM_N then
+        local y_base = y0 + LAYOUT.PARAM_N1 * LAYOUT.PARAM_DY + 4
         --lcd.drawFilledTriangle(x_mid-6, y_base, x_mid+6, y_base, x_mid, y_base+6, THEME.textColor)
         drawFilledTriangle(x_mid-6, y_base, x_mid+6, y_base, x_mid, y_base+6, THEME.textColor)
     end
@@ -1161,10 +1190,9 @@ end
 
 local function drawPageTools()
     local x, y;
-
     y = 60
     lcd.drawText(10, y, "System Bootloader", cur_attr(IDX.Tools_Boot_idx))
-    y = y + LAYOUT.DY
+    y = y + LAYOUT.DY + 1
     lcd.drawText(10, y, "Flash ESP", cur_attr(IDX.Tools_FlashEsp_idx))
 end
 
@@ -1208,7 +1236,7 @@ local isFirstParamDownload = true
 local FirstParamDownloadTmo_10ms = 0
 
 
-local function drawSetuplayoutWarning(txt)
+local function drawInfoSetuplayoutWarning(txt)
     local y = LAYOUT.INFO_Y
     lcd.drawFilledRectangle(LAYOUT.WARN_X-2, y, LAYOUT.WARN_W+4, LAYOUT.WARN_H+4, THEME.textColor) --TITLE_BGCOLOR)
     lcd.drawFilledRectangle(LAYOUT.WARN_X, y+2, LAYOUT.WARN_W, LAYOUT.WARN_H, THEME.titleBgColor) --TEXT_BGCOLOR) --TITLE_BGCOLOR)
@@ -1227,7 +1255,7 @@ local function drawSetuplayoutWarning(txt)
 end
 
 
-local function drawParamDownload()
+local function drawInfoParamDownload()
     local y = LAYOUT.INFO_Y
     lcd.drawText(LAYOUT.W_HALF, y+LAYOUT.INFO_DY, " parameters loading ... ", THEME.textColor+BLINK+INVERS+CENTER)
     local idx = DEVICE_PARAM_LIST_current_index
@@ -1239,138 +1267,14 @@ local function drawParamDownload()
     s = s..")"
     if isEdgeTx then -- with OpenTx TEXT_BGCOLOR doesn't seem to work correctly
         lcd.setColor(CUSTOM_COLOR, THEME.textBgColor)
-        lcd.drawFilledRectangle(LAYOUT.W_HALF + 90, y+LAYOUT.INFO_DY-5, 70, 30, CUSTOM_COLOR)
+        lcd.drawFilledRectangle(LAYOUT.W_HALF+90, y+LAYOUT.INFO_DY-5, 70, 30, CUSTOM_COLOR)
     end
-    lcd.drawText(LAYOUT.W_HALF + 100, y+LAYOUT.INFO_DY, s, THEME.textColor)
+    lcd.drawText(LAYOUT.W_HALF+100, y+LAYOUT.INFO_DY, s, THEME.textColor)
 end
 
 
-local function drawPageMain()
-    lcd.setColor(CUSTOM_COLOR, RED)
-
-    local y = 35
-    local xofs = 30
-    local yofs = 16
-    if THEME.screenSize == 800480 then xofs = 40; yofs = 19 end
-    lcd.drawText(5, y, "Tx:", THEME.textColor)
-    if DEVICE_ITEM_TX == nil then
-        lcd.drawText(5+xofs, y, "---", THEME.textColor)
-    else
-        lcd.drawText(5+xofs, y, DEVICE_ITEM_TX.name, THEME.textColor+SMLSIZE)
-        lcd.drawText(5+xofs, y+yofs, DEVICE_ITEM_TX.version_str, THEME.textColor+SMLSIZE)
-        if DEVICE_INFO ~= nil then
-            lcd.drawText(5+xofs, y+2*yofs, "ConfigId "..tostring(DEVICE_INFO.tx_config_id), THEME.textColor+SMLSIZE)
-        end
-    end
-
-    lcd.drawText(LAYOUT.W_HALF, y, "Rx:", THEME.textColor)
-    if not DEVICE_PARAM_LIST_complete then
-        -- don't do anything
-    elseif not connected then
-        lcd.drawText(LAYOUT.W_HALF+xofs, y, "not connected", THEME.textColor)
-    elseif DEVICE_ITEM_RX == nil then
-        lcd.drawText(LAYOUT.W_HALF+xofs, y, "---", THEME.textColor)
-    else
-        lcd.drawText(LAYOUT.W_HALF+xofs, y, DEVICE_ITEM_RX.name, THEME.textColor+SMLSIZE)
-        lcd.drawText(LAYOUT.W_HALF+xofs, y+yofs, DEVICE_ITEM_RX.version_str, THEME.textColor+SMLSIZE)
-    end
-
-    local version_error = false
-    if DEVICE_ITEM_TX ~= nil and DEVICE_ITEM_TX.version_int < VERSION.required_tx_version_int then
-        version_error = true
-        POPUP.text = "Tx version not supported\nby this Lua script!"
-    end
-    if DEVICE_ITEM_RX ~= nil and connected and DEVICE_ITEM_RX.version_int < VERSION.required_rx_version_int then
-        version_error = true
-        POPUP.text = "Rx version not supported\nby this Lua script!"
-    end
-    if version_error then
-        drawPopup()
-        return
-    end
-
-    y = LAYOUT.COMMON_Y
-    lcd.drawText(10, y, "Bind Phrase", THEME.textColor)
-    if DEVICE_PARAM_LIST_complete then
-        local x = 10 + LAYOUT.PARAM_VALUE_DX-10
-        for i = 1,6 do
-            local c = string.sub(DEVICE_PARAM_LIST[0].value, i, i) -- param_idx = 0 = BindPhrase
-            local attr = cur_attr_x(0, i-1)
-            lcd.drawText(x, y, c, attr)
-            --x = x + lcd.getTextWidth(c,1,attr)+1
-            x = x + getCharWidth(c) + 1
-            if i == 6 and DEVICE_PARAM_LIST[2].value == 0 then -- do only for 2.4GHz band
-                lcd.drawText(10+LAYOUT.PARAM_VALUE_DX + 60, y, getExceptStrFromChar(c), THEME.textColor)
-            end
-        end
-    end
-
-    y = y + LAYOUT.DY
-    lcd.drawText(10, y, "Mode", THEME.textColor)
-    if DEVICE_PARAM_LIST_complete then
-        local p = DEVICE_PARAM_LIST[1] -- param_idx = 1 = Mode
-        if p.options[p.value+1] ~= nil then
-            lcd.drawText(10+LAYOUT.PARAM_VALUE_DX-10, y, p.options[p.value+1], cur_attr_p(IDX.Mode_idx,1))
-        end
-    end
-
-    y = y + LAYOUT.DY
-    lcd.drawText(10, y, "RF Band", THEME.textColor)
-    if DEVICE_PARAM_LIST_complete then
-        local p = DEVICE_PARAM_LIST[2] -- param_idx = 2 = RfBand
-        if p.options[p.value+1] ~= nil then
-            --lcd.drawText(240+80, y, p.options[p.value+1], cur_attr(2))
-            if p.value <= #freq_band_list then
-                lcd.drawText(10+LAYOUT.PARAM_VALUE_DX-10, y, freq_band_list[p.value], cur_attr_p(IDX.RFBand_idx,2))
-            else
-                lcd.drawText(10+LAYOUT.PARAM_VALUE_DX-10, y + 2*LAYOUT.DY, p.options[p.value+1], cur_attr_p(IDX.RFBand_idx,2))
-            end
-        end
-    end
-
-    y = LAYOUT.COMMON_Y
-    if THEME.screenSize == 320240 then y = y + 2*LAYOUT.DY end -- not to the right, but continue
-
-    if DEVICE_PARAM_LIST_complete and DEVICE_PARAM_LIST[3].allowed_mask > 0 then
-        lcd.drawText(LAYOUT.PARAM_RIGHT_X, y, "Ortho", THEME.textColor)
-        local p = DEVICE_PARAM_LIST[3] -- param_idx = 3 = RfOrtho
-        if p.options[p.value+1] ~= nil then
-            lcd.drawText(LAYOUT.PARAM_RIGHT_X+LAYOUT.PARAM_VALUE_DX-60, y, p.options[p.value+1], cur_attr_p(IDX.RFOrtho_idx,3))
-        end
-        y = y + LAYOUT.DY -- prepare for the next
-    end
-
-    if DEVICE_PARAM_LIST_complete and DEVICE_PARAM_LIST_common_count > 4 and DEVICE_PARAM_LIST[4].allowed_mask > 0 then
-        lcd.drawText(LAYOUT.PARAM_RIGHT_X, y, "Privacy", THEME.textColor)
-        local p = DEVICE_PARAM_LIST[4] -- param_idx = 4 = Privacy
-        if p.options[p.value+1] ~= nil then
-            lcd.drawText(LAYOUT.PARAM_RIGHT_X+LAYOUT.PARAM_VALUE_DX-60, y, p.options[p.value+1], cur_attr_p(IDX.Privacy_idx,4))
-        end
-        y = y + LAYOUT.DY -- prepare for the next
-    end
-
-    y = LAYOUT.BUTTONS_Y
-    lcd.drawText(LAYOUT.EDIT_TX_X, y, "Edit Tx", cur_attr(IDX.EditTx_idx))
-    if not connected then
-        lcd.drawText(LAYOUT.EDIT_RX_X, y, "Edit Rx", THEME.textDisableColor)
-    else
-        lcd.drawText(LAYOUT.EDIT_RX_X, y, "Edit Rx", cur_attr(IDX.EditRx_idx))
-    end
-    lcd.drawText(LAYOUT.SAVE_X, y, "Save", cur_attr(IDX.Save_idx))
-    lcd.drawText(LAYOUT.RELOAD_X, y, "Reload", cur_attr(IDX.Reload_idx))
-    lcd.drawText(LAYOUT.BIND_X, y, "Bind", cur_attr(IDX.Bind_idx))
-    lcd.drawText(LAYOUT.TOOLS_X, y, "Tools", cur_attr(IDX.Tools_idx))
-
-    -- show overview of some selected parameters
-    y = LAYOUT.INFO_Y
-    lcd.setColor(CUSTOM_COLOR, GREY)
-    lcd.drawFilledRectangle(0, y-5, LAYOUT.W, 1, CUSTOM_COLOR)
-
-    if DEVICE_DOWNLOAD_is_running then
-        drawParamDownload()
-        return
-    end
-
+local function drawInfo()
+    local y = LAYOUT.INFO_Y
     lcd.drawText(LAYOUT.INFO_LEFT_X, y, "Tx Power", THEME.textColor)
     lcd.drawText(LAYOUT.INFO_LEFT_X, y+LAYOUT.INFO_DY, "Tx Diversity", THEME.textColor)
     if DEVICE_INFO ~= nil then
@@ -1410,14 +1314,146 @@ local function drawPageMain()
     else
         lcd.drawText(LAYOUT.INFO_LEFT_VAL_X, y, "---", THEME.textColor)
     end
+end
+
+
+local function drawPageMain()
+    lcd.setColor(CUSTOM_COLOR, RED)
+
+    -- header
+    local y = 35
+    lcd.drawText(5, y, "Tx:", THEME.textColor)
+    if DEVICE_ITEM_TX == nil then
+        lcd.drawText(LAYOUT.HEAD_X, y, "---", THEME.textColor)
+    else
+        lcd.drawText(LAYOUT.HEAD_X, y, DEVICE_ITEM_TX.name, THEME.textColor+SMLSIZE)
+        lcd.drawText(LAYOUT.HEAD_X, y+LAYOUT.HEAD_DY, DEVICE_ITEM_TX.version_str, THEME.textColor+SMLSIZE)
+        if DEVICE_INFO ~= nil then
+            lcd.drawText(LAYOUT.HEAD_X, y+2*LAYOUT.HEAD_DY, "ConfigId "..tostring(DEVICE_INFO.tx_config_id), THEME.textColor+SMLSIZE)
+        end
+    end
+
+    lcd.drawText(LAYOUT.W_HALF, y, "Rx:", THEME.textColor)
+    if not DEVICE_PARAM_LIST_complete then
+        -- don't do anything
+    elseif not connected then
+        lcd.drawText(LAYOUT.W_HALF+LAYOUT.HEAD_X, y, "not connected", THEME.textColor)
+    elseif DEVICE_ITEM_RX == nil then
+        lcd.drawText(LAYOUT.W_HALF+LAYOUT.HEAD_X, y, "---", THEME.textColor)
+    else
+        lcd.drawText(LAYOUT.W_HALF+LAYOUT.HEAD_X, y, DEVICE_ITEM_RX.name, THEME.textColor+SMLSIZE)
+        lcd.drawText(LAYOUT.W_HALF+LAYOUT.HEAD_X, y+LAYOUT.HEAD_DY, DEVICE_ITEM_RX.version_str, THEME.textColor+SMLSIZE)
+    end
+
+    -- version warning
+    local version_error = false
+    if DEVICE_ITEM_TX ~= nil and DEVICE_ITEM_TX.version_int < VERSION.required_tx_version_int then
+        version_error = true
+        POPUP.text = "Tx version not supported\nby this Lua script!"
+    end
+    if DEVICE_ITEM_RX ~= nil and connected and DEVICE_ITEM_RX.version_int < VERSION.required_rx_version_int then
+        version_error = true
+        POPUP.text = "Rx version not supported\nby this Lua script!"
+    end
+    if version_error then
+        drawPopup()
+        return
+    end
+
+    -- common parameters
+    y = LAYOUT.COMMON_Y
+    lcd.drawText(10, y, "Bind Phrase", THEME.textColor)
+    if DEVICE_PARAM_LIST_complete then
+        local x = LAYOUT.COMMON_LEFT_VALUE_X
+        for i = 1,6 do
+            local c = string.sub(DEVICE_PARAM_LIST[0].value, i, i) -- param_idx = 0 = BindPhrase
+            local attr = cur_attr_x(0, i-1)
+            lcd.drawText(x, y, c, attr)
+            --x = x + lcd.getTextWidth(c,1,attr)+1
+            x = x + getCharWidth(c) + 1
+            if i == 6 and DEVICE_PARAM_LIST[2].value == 0 then -- do only for 2.4GHz band
+                x = x + 8
+                if x < LAYOUT.COMMON_LEFT_VALUE_X+LAYOUT.COMMON_LEFT_EXTRA_DX then
+                    x = LAYOUT.COMMON_LEFT_VALUE_X+LAYOUT.COMMON_LEFT_EXTRA_DX
+                end
+                lcd.drawText(x, y, getExceptStrFromChar(c), THEME.textColor)
+            end
+        end
+    end
+
+    y = y + LAYOUT.DY
+    lcd.drawText(10, y, "Mode", THEME.textColor)
+    if DEVICE_PARAM_LIST_complete then
+        local p = DEVICE_PARAM_LIST[1] -- param_idx = 1 = Mode
+        if p.options[p.value+1] ~= nil then
+            lcd.drawText(LAYOUT.COMMON_LEFT_VALUE_X, y, p.options[p.value+1], cur_attr_p(IDX.Mode_idx,1))
+        end
+    end
+
+    y = y + LAYOUT.DY
+    lcd.drawText(10, y, "RF Band", THEME.textColor)
+    if DEVICE_PARAM_LIST_complete then
+        local p = DEVICE_PARAM_LIST[2] -- param_idx = 2 = RfBand
+        if p.options[p.value+1] ~= nil then
+            --lcd.drawText(240+80, y, p.options[p.value+1], cur_attr(2))
+            if p.value <= #freq_band_list then
+                lcd.drawText(LAYOUT.COMMON_LEFT_VALUE_X, y, freq_band_list[p.value], cur_attr_p(IDX.RFBand_idx,2))
+            else
+                lcd.drawText(LAYOUT.COMMON_LEFT_VALUE_X, y+2*LAYOUT.DY, p.options[p.value+1], cur_attr_p(IDX.RFBand_idx,2))
+            end
+        end
+    end
+
+    y = LAYOUT.COMMON_Y
+    if DEVICE_PARAM_LIST_complete and DEVICE_PARAM_LIST[3].allowed_mask > 0 then
+        lcd.drawText(LAYOUT.COMMON_RIGHT_X, y, "Ortho", THEME.textColor)
+        local p = DEVICE_PARAM_LIST[3] -- param_idx = 3 = RfOrtho
+        if p.options[p.value+1] ~= nil then
+            lcd.drawText(LAYOUT.COMMON_RIGHT_VALUE_X, y, p.options[p.value+1], cur_attr_p(IDX.RFOrtho_idx,3))
+        end
+        y = y + LAYOUT.DY -- prepare for the next
+    end
+
+    if DEVICE_PARAM_LIST_complete and DEVICE_PARAM_LIST_common_count > 4 and DEVICE_PARAM_LIST[4].allowed_mask > 0 then
+        lcd.drawText(LAYOUT.COMMON_RIGHT_X, y, "Privacy", THEME.textColor)
+        local p = DEVICE_PARAM_LIST[4] -- param_idx = 4 = Privacy
+        if p.options[p.value+1] ~= nil then
+            lcd.drawText(LAYOUT.COMMON_RIGHT_VALUE_X, y, p.options[p.value+1], cur_attr_p(IDX.Privacy_idx,4))
+        end
+        y = y + LAYOUT.DY -- prepare for the next
+    end
+
+    -- buttons
+    y = LAYOUT.BUTTONS_Y
+    lcd.drawText(LAYOUT.EDIT_TX_X, y, "Edit Tx", cur_attr(IDX.EditTx_idx))
+    if not connected then
+        lcd.drawText(LAYOUT.EDIT_RX_X, y, "Edit Rx", THEME.textDisableColor)
+    else
+        lcd.drawText(LAYOUT.EDIT_RX_X, y, "Edit Rx", cur_attr(IDX.EditRx_idx))
+    end
+    lcd.drawText(LAYOUT.SAVE_X, y, "Save", cur_attr(IDX.Save_idx))
+    lcd.drawText(LAYOUT.RELOAD_X, y, "Reload", cur_attr(IDX.Reload_idx))
+    lcd.drawText(LAYOUT.BIND_X, y, "Bind", cur_attr(IDX.Bind_idx))
+    lcd.drawText(LAYOUT.TOOLS_X, y, "Tools", cur_attr(IDX.Tools_idx))
+
+    -- info, show overview of some selected parameters
+    lcd.setColor(CUSTOM_COLOR, GREY)
+    lcd.drawFilledRectangle(0, LAYOUT.INFO_Y-5, LAYOUT.W, 1, CUSTOM_COLOR)
+
+    if DEVICE_DOWNLOAD_is_running then
+        drawInfoParamDownload()
+        return
+    end
+
+    drawInfo()
 
     -- setup layout warning
     if DEVICE_ITEM_TX ~= nil and DEVICE_ITEM_RX ~= nil and connected and DEVICE_PARAM_LIST_complete and
            (DEVICE_ITEM_TX.setuplayout_int > 515 or DEVICE_ITEM_RX.setuplayout_int > 515) then -- 515 is old 335
         if DEVICE_ITEM_TX.setuplayout_int < DEVICE_ITEM_RX.setuplayout_int then
-            drawSetuplayoutWarning("Tx param version smaller than Rx param version.\nPlease update Tx firmware!")
+            drawInfoSetuplayoutWarning("Tx param version smaller than Rx param version.\nPlease update Tx firmware!")
         elseif DEVICE_ITEM_RX.setuplayout_int < DEVICE_ITEM_TX.setuplayout_int then
-            drawSetuplayoutWarning("Rx param version smaller than Tx param version.\nPlease update Rx firmware!")
+            drawInfoSetuplayoutWarning("Rx param version smaller than Tx param version.\nPlease update Rx firmware!")
         end
     end
 end

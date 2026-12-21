@@ -13,6 +13,8 @@
 //-------------------------------------------------------
 
 #define DEVICE_HAS_OUT
+#define DEVICE_HAS_SERIAL2 // on usb plug
+#define DEVICE_HAS_NO_DEBUG // usb plug is used for serial2
 #define DEVICE_HAS_SINGLE_LED
 #define DEVICE_HAS_SYSTEMBOOT
 
@@ -33,6 +35,7 @@
 
 //-- UARTS
 // UARTB = serial port
+// UARTD = serial2 port
 // UART = output port, SBus or whatever
 // UARTF = debug port
 
@@ -44,6 +47,14 @@
 #define UARTB_USE_RX
 #define UARTB_RXBUFSIZE           RX_SERIAL_RXBUFSIZE
 
+#define UARTD_USE_UART1_PB6PB7 // serial2 // PB6,PB7 usb plug
+#define UARTD_BAUD                RX_SERIAL_BAUDRATE
+#define UARTD_USE_TX
+#define UARTD_TXBUFSIZE           RX_SERIAL_TXBUFSIZE
+#define UARTD_USE_TX_ISR
+#define UARTD_USE_RX
+#define UARTD_RXBUFSIZE           RX_SERIAL_RXBUFSIZE
+
 #define UART_USE_LPUART1_PC1PC0 // out pin // PC1
 #define UART_BAUD                 100000 // SBus normal baud rate, is being set later anyhow
 #define UART_USE_TX
@@ -53,7 +64,7 @@
 //#define UART_RXBUFSIZE            512
 #define OUT_UARTx                 LPUART1 // UART_UARTx is not known yet, so define by hand
 
-#define UARTF_USE_UART1_PB6PB7 // debug // PB6,PB7 usb plug
+#define UARTF_USE_UART1_PB6PB7 // debug // PB6,PB7 usb plug // not available, also UART1
 #define UARTF_BAUD                115200
 #define UARTF_USE_TX
 #define UARTF_TXBUFSIZE           512

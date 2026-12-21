@@ -84,6 +84,7 @@ class tUsbPort : public tSerialBase
 
 
 // tx: serial2 or wireless bridge
+// rx: serial2
 class tUartDPort : public tSerialBase
 {
 #ifdef USE_SERIAL2 // DEVICE_HAS_SERIAL2 || USE_WIRELESS_BRIDGE
@@ -265,6 +266,7 @@ void tSerialPorts::Init(uint8_t serial_port, uint32_t baud, uint8_t serial_port2
 #endif // DEVICE_IS_TRANSMITTER
 #ifdef DEVICE_IS_RECEIVER
 tUartBPort uartb_port;
+tUartDPort uartd_port;
 tDroneCANPort dronecan_port;
 // in contrast to the tx code, in the rx code we directly use the pointer to serial
 // works here since we only have one serial, and makes the higher level code simpler
@@ -278,12 +280,19 @@ typedef struct
 
 void tSerialPorts::Init(uint8_t serial_port, uint32_t baud)
 {
-#if defined USE_SERIAL && defined USE_DRONECAN
+#if defined USE_SERIAL && (defined USE_DRONECAN || defined USE_SERIAL2)
     switch (serial_port) {
+#ifdef USE_DRONECAN
     case RX_SERIAL_PORT_CAN:
     case RX_SERIAL_PORT_CANFD:
         serial = &dronecan_port; // assign dronecan to serial
         break;
+#endif
+#ifdef USE_SERIAL2
+    case RX_SERIAL_PORT_SERIAL2:
+        serial = &uartd_port; // assign uartd to serial
+        break;
+#endif
     default:
         serial = &uartb_port; // assign uartb to serial
     }

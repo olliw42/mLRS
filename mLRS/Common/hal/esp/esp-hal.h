@@ -172,6 +172,10 @@
 #include "tx-hal-radiomaster-int-tx16smk3-esp32.h"
 #endif
 
+#ifdef TX_RADIOMASTER_INTERNAL_GX10_ESP32
+#include "tx-hal-radiomaster-int-gx10-esp32.h"
+#endif
+
 #ifdef TX_RADIOMASTER_INTERNAL_GX12_ESP32
 #include "tx-hal-radiomaster-int-gx12-esp32.h"
 #endif

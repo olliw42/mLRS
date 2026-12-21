@@ -10,6 +10,7 @@
 
 #define DBG_MAIN(x)
 #define DBG_MAIN_SLIM(x)
+#define WDG_ENABLED
 #define DEBUG_ENABLED
 #define FAIL_ENABLED
 
@@ -17,6 +18,7 @@
 // we set the priorities here to have an overview, SysTick is at 15
 #define CLOCK_IRQ_PRIORITY          10
 #define UARTB_IRQ_PRIORITY          11 // serial
+#define UARTD_IRQ_PRIORITY          11 // serial2
 #define UART_IRQ_PRIORITY           12 // out pin
 #define UARTF_IRQ_PRIORITY          11 // debug
 #define SX_DIO_EXTI_IRQ_PRIORITY    13
@@ -42,6 +44,9 @@
 #ifdef USE_SERIAL
 #include "../modules/esp-lib/esp-uartb.h"
 #endif
+#ifdef USE_SERIAL2
+#include "../modules/esp-lib/esp-uartd.h"
+#endif
 #ifdef USE_DEBUG
 #ifdef DEVICE_HAS_DEBUG_SWUART
 #include "../modules/esp-lib/esp-uart-sw.h"
@@ -66,6 +71,7 @@
 #include "../modules/stm32ll-lib/src/stdstm32-subghz.h"
 #endif
 #include "../Common/hal/hal.h"
+#include "../Common/thirdparty/stdstm32-wdg.h"
 #include "../modules/stm32ll-lib/src/stdstm32-delay.h" // these are dependent on hal
 #include "../modules/stm32ll-lib/src/stdstm32-eeprom.h"
 #include "../modules/stm32ll-lib/src/stdstm32-spi.h"
@@ -74,6 +80,9 @@
 #endif
 #ifdef USE_SERIAL
 #include "../modules/stm32ll-lib/src/stdstm32-uartb.h"
+#endif
+#ifdef USE_SERIAL2
+#include "../modules/stm32ll-lib/src/stdstm32-uartd.h"
 #endif
 #ifdef USE_DEBUG
 #ifdef DEVICE_HAS_DEBUG_SWUART
@@ -159,6 +168,7 @@ void init_hw(void)
     rxclock.Init(Config.frame_rate_ms); // rxclock needs Config, so call after setup_init()
 
     uartb_port.Init();
+    uartd_port.Init();
     dronecan_port.Init();
     Serials.Init(Setup.Rx.SerialPort, Config.SerialBaudrate);
     dronecan.Init(Setup.Rx.SerialPort); // after delay_init() since it needs delay
@@ -586,6 +596,7 @@ void main_loop(void)
 #endif
 INITCONTROLLER_ONCE
     stack_check_init();
+    wdg_init();
 RESTARTCONTROLLER
     init_hw();
     DBG_MAIN(dbg.puts("\n\n\nHello\n\n");)
@@ -1027,5 +1038,8 @@ dbg.puts(s8toBCD_s(stats.last_rssi2));*/
         setup_store_to_EEPROM();
         GOTO_RESTARTCONTROLLER;
     }
+
+    //-- Watchdog
+    wdg_refresh();
 
 }//end of main_loop
