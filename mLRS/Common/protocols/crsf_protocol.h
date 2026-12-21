@@ -599,12 +599,19 @@ typedef struct
 
 //-- 0x81/0x82 envelope frame
 
+typedef enum {
+    CRSF_MBENVELOPE_PROTOCOL_UNKNOWN = 0,
+    CRSF_MBENVELOPE_PROTOCOL_MAVLINK,
+    CRSF_MBENVELOPE_PROTOCOL_MSP,
+} CRSF_MBENVELOPE_PROTOCOL_ENUM;
+
 CRSF_PACKED(
 typedef struct
 {
     uint8_t cmd;       // always 0x66
     uint8_t seq : 4;
-    uint8_t spare : 4;
+    uint8_t protocol : 3;
+    uint8_t first : 1; // may or may not be set if protocol is unknown, else must be set for first chunk
     uint8_t data_size; // size of data (max 57)
     uint8_t data[57];  // data array (57 bytes max)
 }) tCrsfMbEnvelope;

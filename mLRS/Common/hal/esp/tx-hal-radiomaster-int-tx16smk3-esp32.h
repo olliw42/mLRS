@@ -189,60 +189,29 @@ IRAM_ATTR void esp_gpio0_low(void) { gpio_high(ESP_GPIO0); }
 
 //-- POWER
 
-#include "../../setup_types.h" // needed for frequency band condition in rfpower calc
 #define SX_USE_LP_PA  // GX12 uses the low power amplifier for the 900 side, radio_rfo_hf option
 #define SX_PA_DAC_IO      IO_P26
 
 void lr11xx_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm, const uint8_t frequency_band)
 {
     if (frequency_band == SX_FHSS_FREQUENCY_BAND_2P4_GHZ) {
-        if (power_dbm >= POWER_30_DBM) {
-            *sx_power = 8;
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) {
-            *sx_power = 4;
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) {
-            *sx_power = 0;
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) {
-            *sx_power = -4;
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) {
-            *sx_power = -7;
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) {
-            *sx_power = -12;
-            *actual_power_dbm = 14;
-        } else {
-            *sx_power = -16;
-            *actual_power_dbm = 10;
+        if        (power_dbm >= POWER_30_DBM) {  *sx_power =   8;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  *sx_power =   4;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  *sx_power =   0;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  *sx_power =  -4;  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {  *sx_power =  -7;  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {  *sx_power = -12;  *actual_power_dbm = 14;
+        } else                                {  *sx_power = -16;  *actual_power_dbm = 10;
         }
     } else {
         uint8_t dac = 120;
-        if (power_dbm >= POWER_30_DBM) {
-            dac = 103;
-            *sx_power = 3;
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) {
-            *sx_power = 0;
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) {
-            *sx_power = -3;
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) {
-            *sx_power = -7;
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) {
-            *sx_power = -10;
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) {
-            *sx_power = -14;
-            *actual_power_dbm = 14;
-        } else {
-            dac = 132;
-            *sx_power = -17; // -17 is minimum for RFO_LP_LF on LR1121
-            *actual_power_dbm = 10;
+        if        (power_dbm >= POWER_30_DBM) {  dac = 103;  *sx_power =   3;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {              *sx_power =   0;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {              *sx_power =  -3;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {              *sx_power =  -7;  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {              *sx_power = -10;  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {              *sx_power = -14;  *actual_power_dbm = 14;
+        } else                                {  dac = 132;  *sx_power = -17;  *actual_power_dbm = 10; // -17 is minimum for RFO_LP_LF on LR1121
         }
         dacWrite(SX_PA_DAC_IO, dac);  // power_apc_2
     }

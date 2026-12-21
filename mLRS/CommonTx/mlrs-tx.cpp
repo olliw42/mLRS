@@ -10,6 +10,7 @@
 
 #define DBG_MAIN(x)
 #define DBG_MAIN_SLIM(x)
+#define WDG_ENABLED
 #define DEBUG_ENABLED
 #define FAIL_ENABLED
 
@@ -93,6 +94,7 @@
 #include "../modules/stm32ll-lib/src/stdstm32-subghz.h"
 #endif
 #include "../Common/hal/hal.h"
+#include "../Common/thirdparty/stdstm32-wdg.h"
 #include "../modules/stm32ll-lib/src/stdstm32-delay.h" // these are dependent on hal
 #include "../modules/stm32ll-lib/src/stdstm32-eeprom.h"
 #include "../modules/stm32ll-lib/src/stdstm32-spi.h"
@@ -777,6 +779,7 @@ void main_loop(void)
 #endif
 INITCONTROLLER_ONCE
     stack_check_init();
+    wdg_init();
     init_once();
 RESTARTCONTROLLER
     init_hw();
@@ -1316,6 +1319,9 @@ IF_IN(
     if (config_id.Do()) {
         doParamsStore = true;
     }
+
+    //-- Watchdog
+    wdg_refresh();
 
 }//end of main_loop
 

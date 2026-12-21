@@ -5,7 +5,7 @@ local widgetName = "mLRS Statistics Widget"
 -- https://www.gnu.org/licenses/gpl-3.0.de.html
 ----------------------------------------------------------------------
 -- copy script to the WIDGETS\mLRSStatsW folder on the EdgeTx SD card
--- version 2026-11-13.00
+-- version 2026-12-16.00
 
 
 local options = {
@@ -163,8 +163,11 @@ end
 
 
 local function drawFull(widget, w, h)
-    if w == 800 and h == 480 then
+    local screenSize = LCD_W * 1000 + LCD_H
+    if screenSize == 800480 then -- 800x480, TX16SMK3
         sx, sy = 1.6, 1.6
+    elseif 320240 then -- 320x240, GX10, PA01
+        sx, sy = 0.75, 0.88
     end
 
     lcd.resetBacklightTimeout()

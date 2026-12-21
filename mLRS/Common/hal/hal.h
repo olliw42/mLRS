@@ -97,6 +97,7 @@ Note: Some "high-level" features are set for each device in the device_conf.h fi
 
 
 #include "device_conf.h"
+#include "../setup_types.h" // needed for frequency band condition in rfpower calc
 
 
 // these are frequently needed in the hal

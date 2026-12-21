@@ -191,18 +191,10 @@ void led_red_toggle(void) { gpio_toggle(LED_RED); }
 void sx1276_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm)
 {
     // tested with power meter: 0 -> 22 dBm, 2 -> 24 dBm, 5 -> 26.8 dBm, 6 -> 27.4 dBm, 14 -> 30.3 dBm, 15 -> 30.5 dBm
-    if (power_dbm > 28) { // -> 30
-        *sx_power = 14; // SX1276_OUTPUT_POWER_MAX is 15
-        *actual_power_dbm = 30;
-    } else if (power_dbm > 25) { // -> 27
-        *sx_power = 6;
-        *actual_power_dbm = 27;
-    } else if (power_dbm > 23) { // -> 24
-        *sx_power = 2;
-        *actual_power_dbm = 24;
-    } else {
-        *sx_power = 0; // equals SX1276_OUTPUT_POWER_MIN
-        *actual_power_dbm = 22;
+    if        (power_dbm >= POWER_30_DBM) {  *sx_power = 14;  *actual_power_dbm = 30; // SX1276_OUTPUT_POWER_MAX = 15
+    } else if (power_dbm >= POWER_27_DBM) {  *sx_power =  6;  *actual_power_dbm = 27;
+    } else if (power_dbm >= POWER_24_DBM) {  *sx_power =  2;  *actual_power_dbm = 24;
+    } else                                {  *sx_power =  0;  *actual_power_dbm = 22; // SX1276_OUTPUT_POWER_MIN = 0
     }
 }
 
