@@ -165,7 +165,9 @@
 #define TX_COM_RXBUFSIZE                512
 
 
+#ifndef RX_BIND_MODE_AFTER_POWERUP_TIME_SEC
 #define RX_BIND_MODE_AFTER_POWERUP_TIME_SEC   60
+#endif
 
 
 #endif // COMMON_CONFIG_H

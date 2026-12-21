@@ -203,7 +203,7 @@ void setup_configure_metadata(void)
     SetupMetaData.Tx_SerialPort_allowed_mask |= 0b10000; // add crsfbridge
 //TODO    SetupMetaData.Tx_SerialPort2_allowed_mask |= 0b10000; // add crsfbridge
 #endif
-#if !((defined STM32G4 || defined ESP32) && defined USE_SERIAL && defined USE_SERIAL2)
+#if !((defined STM32G4 || defined ESP32 || defined MLRS_RP2350) && defined USE_SERIAL && defined USE_SERIAL2)
     SetupMetaData.Tx_SerialPort2_allowed_mask = 0; // only for devices with a fast processor and two serial ports
 #endif
 
@@ -1073,7 +1073,7 @@ void setup_configure_config_crypto(void)
 
     mcu_uid(Config.Uid);
 #if defined DEVICE_IS_TRANSMITTER && \
-    (defined STM32G4 || defined STM32WL || defined ESP32) // trng is available, note, must match Privacy_allowed_mask
+    (defined STM32G4 || defined STM32WL || defined ESP32 || defined MLRS_RP2350) // trng is available, note, must match Privacy_allowed_mask
     // trng_get32() can return UINT32_MAX, so give it few chances, but terminate
     // if either is invalid and Privacy > 0, then we have a serious issue, system should fail to connect
     for (uint8_t i = 0; i < 4; i++) {

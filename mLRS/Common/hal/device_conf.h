@@ -403,6 +403,29 @@ The default selection of frequency bands can be overruled by feature defines.
 
 
 //-------------------------------------------------------
+// RP2350 Boards
+//-------------------------------------------------------
+
+#ifdef TX_PICO2_CORE2021
+  #define DEVICE_NAME "Pico2 Core2021"
+  #define DEVICE_IS_TRANSMITTER
+  #define DEVICE_HAS_LR20xx
+  #define FREQUENCY_BAND_2P4_GHZ
+  #define FREQUENCY_BAND_868_MHZ
+  #define FREQUENCY_BAND_915_MHZ_FCC
+#endif
+
+#ifdef RX_PICO2_CORE2021
+  #define DEVICE_NAME "Pico2 Core2021"
+  #define DEVICE_IS_RECEIVER
+  #define DEVICE_HAS_LR20xx
+  #define FREQUENCY_BAND_2P4_GHZ
+  #define FREQUENCY_BAND_868_MHZ
+  #define FREQUENCY_BAND_915_MHZ_FCC
+#endif
+
+
+//-------------------------------------------------------
 // MLRS Feature Defines
 //-------------------------------------------------------
 // should go somewhere else !?
