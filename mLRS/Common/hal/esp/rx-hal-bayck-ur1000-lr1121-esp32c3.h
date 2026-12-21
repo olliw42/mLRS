@@ -89,39 +89,21 @@ IRAM_ATTR bool button_pressed(void)
 
 //-- POWER
 
-#include "../../setup_types.h" // needed for frequency band condition in rfpower calc
-
 #define SX_USE_LP_PA             // 900 MHz PA is fed from the LP PA output (ELRS radio_rfo_hf)
 
 void lr11xx_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm, const uint8_t frequency_band)
 {
     if (frequency_band == SX_FHSS_FREQUENCY_BAND_2P4_GHZ) {
-        if (power_dbm >= POWER_30_DBM) {
-            *sx_power = 3;
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) {
-            *sx_power = -1;
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) {
-            *sx_power = -4;
-            *actual_power_dbm = 24;
-        } else {
-            *sx_power = -9;
-            *actual_power_dbm = 20;
+        if        (power_dbm >= POWER_30_DBM) {  *sx_power =  3;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  *sx_power = -1;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  *sx_power = -4;  *actual_power_dbm = 24;
+        } else                                {  *sx_power = -9;  *actual_power_dbm = 20;
         }
     } else {
-        if (power_dbm >= POWER_30_DBM) {
-            *sx_power = 3;
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) {
-            *sx_power = -1;
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) {
-            *sx_power = -4;
-            *actual_power_dbm = 24;
-        } else {
-            *sx_power = -9;
-            *actual_power_dbm = 20;
+        if        (power_dbm >= POWER_30_DBM) {  *sx_power =  3;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  *sx_power = -1;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  *sx_power = -4;  *actual_power_dbm = 24;
+        } else                                {  *sx_power = -9;  *actual_power_dbm = 20;
         }
 
     }

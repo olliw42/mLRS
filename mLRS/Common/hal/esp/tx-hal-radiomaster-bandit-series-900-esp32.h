@@ -278,26 +278,11 @@ void sx1276_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actua
     //                              dac = 0,   sx_power = 15 => 30.0 dBm
     //                              dac = 180, sx_power = 0  => 10.1 dBm
     uint8_t dac = 100;
-    if (power_dbm > 28) { // -> 30
-        dac = 0;
-        *sx_power = 15; // equals SX1276_OUTPUT_POWER_MAX
-        *actual_power_dbm = 30;
-    } else if (power_dbm > 25) { // -> 27
-        dac = 140;
-        *sx_power = 15;
-        *actual_power_dbm = 27;
-    } else if (power_dbm > 22) { // -> 24
-        dac = 150;
-        *sx_power = 6;
-        *actual_power_dbm = 24;
-    } else if (power_dbm > 18) { // -> 20
-        dac = 150;
-        *sx_power = 0;
-        *actual_power_dbm = 20;
-    } else {
-        dac = 180;
-        *sx_power = 0;
-        *actual_power_dbm = 10;
+    if        (power_dbm >= POWER_30_DBM) {  dac =   0;  *sx_power = 15;  *actual_power_dbm = 30; // SX1276_OUTPUT_POWER_MAX = 15
+    } else if (power_dbm >= POWER_27_DBM) {  dac = 140;  *sx_power = 15;  *actual_power_dbm = 27;
+    } else if (power_dbm >= POWER_24_DBM) {  dac = 150;  *sx_power =  6;  *actual_power_dbm = 24;
+    } else if (power_dbm >= POWER_20_DBM) {  dac = 150;  *sx_power =  0;  *actual_power_dbm = 20;
+    } else                                {  dac = 180;  *sx_power =  0;  *actual_power_dbm = 10;
     }
     dacWrite(SX_PA_DAC_IO, dac);
 }

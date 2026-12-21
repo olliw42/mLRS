@@ -68,7 +68,17 @@ class tFifo
             readpos = (readpos + 1) & (SIZEMASK);
             return c;
         }
-        return 0;
+        return T{};
+    }
+
+    bool Get(T* c)
+    {
+        if (writepos != readpos) { // fifo not empty
+            *c = buf[readpos];
+            readpos = (readpos + 1) & SIZEMASK;
+            return true;
+        }
+        return false;
     }
 
     void Flush(void)

@@ -221,60 +221,29 @@ IRAM_ATTR void esp_gpio0_low(void) { gpio_high(ESP_GPIO0); }
 
 //-- POWER
 
-#include "../../setup_types.h" // needed for frequency band condition in rfpower calc
 #define SX_USE_LP_PA  // Nomad uses the low power amplifier for the 900 side
 #define SX_PA_DAC_IO  IO_P26
 
 void lr11xx_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm, const uint8_t frequency_band)
 {
     if (frequency_band == SX_FHSS_FREQUENCY_BAND_2P4_GHZ) {
-        if (power_dbm >= POWER_30_DBM) { // -> 30
-            *sx_power = 5;
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) { // -> 27
-            *sx_power = 3;
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) { // -> 24
-            *sx_power = -2;
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) { // -> 20
-            *sx_power = -6;
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) { // -> 17
-            *sx_power = -8;
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) { // -> 14
-            *sx_power = -14;
-            *actual_power_dbm = 14;
-        } else {
-            *sx_power = -18;
-            *actual_power_dbm = 10; // measures about 11 dBm
+        if        (power_dbm >= POWER_30_DBM) {  *sx_power =   5;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  *sx_power =   3;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  *sx_power =  -2;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  *sx_power =  -6;  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {  *sx_power =  -8;  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {  *sx_power = -14;  *actual_power_dbm = 14;
+        } else                                {  *sx_power = -18;  *actual_power_dbm = 10; // measures about 11 dBm
         }
     } else {
         uint8_t dac = 120;
-        if (power_dbm >= POWER_30_DBM) { // -> 30
-            dac = 95;
-            *sx_power = 5;
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) { // -> 27
-            *sx_power = -3;
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) { // -> 24
-            *sx_power = -7;
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) { // -> 20
-            *sx_power = -11;
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) { // -> 17
-            *sx_power = -14;
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) { // -> 14
-            *sx_power = -16;
-            *actual_power_dbm = 14;
-        } else {
-            dac = 150;
-            *sx_power = -17;
-            *actual_power_dbm = 10; // measures about 11 dBm
+        if        (power_dbm >= POWER_30_DBM) {  dac = 95;   *sx_power =   5;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {              *sx_power =  -3;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {              *sx_power =  -7;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {              *sx_power = -11;  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {              *sx_power = -14;  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {              *sx_power = -16;  *actual_power_dbm = 14;
+        } else                                {  dac = 150;  *sx_power = -17;  *actual_power_dbm = 10; // measures about 11 dBm
         }
         dacWrite(SX_PA_DAC_IO, dac);
     }
