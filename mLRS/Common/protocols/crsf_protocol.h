@@ -611,7 +611,7 @@ typedef struct
     uint8_t cmd;       // always 0x66
     uint8_t seq : 4;
     uint8_t protocol : 3;
-    uint8_t first : 1; // may or may not be used if protocol is unknown, else must be set for first chunk
+    uint8_t first : 1; // may or may not be set if protocol is unknown, else must be set for first chunk
     uint8_t data_size; // size of data (max 57)
     uint8_t data[57];  // data array (57 bytes max)
 }) tCrsfMbEnvelope;

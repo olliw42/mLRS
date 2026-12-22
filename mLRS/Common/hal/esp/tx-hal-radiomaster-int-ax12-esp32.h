@@ -138,44 +138,23 @@ IRAM_ATTR void esp_gpio0_low(void) { gpio_high(ESP_GPIO0); }
 
 //-- POWER
 
-#include "../../setup_types.h" // needed for frequency band condition in rfpower calc
 #define SX_USE_LP_PA  // AX12 uses the low power amplifier for the 900 side, radio_rfo_hf option
 
 void lr11xx_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm, const uint8_t frequency_band)
 {
     if (frequency_band == SX_FHSS_FREQUENCY_BAND_2P4_GHZ) {
-        if (power_dbm >= POWER_24_DBM) { // -> 24
-            *sx_power = -5;
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) { // -> 20
-            *sx_power = -9;
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) { // -> 17
-            *sx_power = -13;
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) { // -> 14
-            *sx_power = -15;
-            *actual_power_dbm = 14;
-        } else {
-            *sx_power = -18;
-            *actual_power_dbm = 10;
+        if        (power_dbm >= POWER_24_DBM) {  *sx_power =  -5;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  *sx_power =  -9;  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {  *sx_power = -13;  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {  *sx_power = -15;  *actual_power_dbm = 14;
+        } else                                {  *sx_power = -18;  *actual_power_dbm = 10;
         }
     } else {
-        if (power_dbm >= POWER_24_DBM) { // -> 24
-            *sx_power = -5;
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) { // -> 20
-            *sx_power = -9;
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) { // -> 17
-            *sx_power = -12;
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) { // -> 14
-            *sx_power = -15;
-            *actual_power_dbm = 14;
-        } else {
-            *sx_power = -17; // -17 is minimum for RFO_LP_LF on LR1121
-            *actual_power_dbm = 10;
+        if        (power_dbm >= POWER_24_DBM) {  *sx_power =  -5;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  *sx_power =  -9;  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {  *sx_power = -12;  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {  *sx_power = -15;  *actual_power_dbm = 14;
+        } else                                {  *sx_power = -17;  *actual_power_dbm = 10; // minimum of RFO_LP_LF on LR1121 = -17
         }
     }
 }

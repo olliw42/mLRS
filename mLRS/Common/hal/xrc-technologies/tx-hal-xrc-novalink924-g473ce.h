@@ -218,24 +218,20 @@ void esp_gpio0_low(void)  { gpio_low(ESP_GPIO0); }
 void lr20xx_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm, const uint8_t frequency_band)
 {
     if (frequency_band == SX_FHSS_FREQUENCY_BAND_2P4_GHZ) {
-        if (power_dbm >= 30)        {   *sx_power =  -3;   *actual_power_dbm = 30;
-        } else if (power_dbm >= 27) {   *sx_power = -10;   *actual_power_dbm = 27;
-        } else if (power_dbm >= 24) {   *sx_power = -17;   *actual_power_dbm = 24;
-        } else if (power_dbm >= 20) {   *sx_power = -27;   *actual_power_dbm = 20;
-        } else {
-            *sx_power = -39; // equals LR20XX_POWER_HF_MIN
-            *actual_power_dbm = 15;
+        if        (power_dbm >= POWER_30_DBM) {  *sx_power =  -3;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  *sx_power = -10;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  *sx_power = -17;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  *sx_power = -27;  *actual_power_dbm = 20;
+        } else                                {  *sx_power = -39;  *actual_power_dbm = 15; // LR20XX_POWER_HF_MIN = -39
         }
     } else {
-        if (power_dbm >= 30)        {   *sx_power =  35;   *actual_power_dbm = 30;
-        } else if (power_dbm >= 27) {   *sx_power =  26;   *actual_power_dbm = 27;
-        } else if (power_dbm >= 24) {   *sx_power =  21;   *actual_power_dbm = 24;
-        } else if (power_dbm >= 20) {   *sx_power =  12;   *actual_power_dbm = 20;
-        } else if (power_dbm >= 14) {   *sx_power =  -1;   *actual_power_dbm = 14;
-        } else if (power_dbm >= 10) {   *sx_power = -12;   *actual_power_dbm = 10;
-        } else {
-            *sx_power = -18; // equals LR20XX_POWER_LF_MIN
-            *actual_power_dbm = 6;
+        if        (power_dbm >= POWER_30_DBM) {  *sx_power =  35;  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  *sx_power =  26;  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  *sx_power =  21;  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  *sx_power =  12;  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_14_DBM) {  *sx_power =  -1;  *actual_power_dbm = 14;
+        } else if (power_dbm >= POWER_10_DBM) {  *sx_power = -12;  *actual_power_dbm = 10;
+        } else                                {  *sx_power = -18;  *actual_power_dbm =  6; // LR20XX_POWER_LF_MIN = -18
         }
     }
 }

@@ -226,32 +226,14 @@ void rfpower_calc(int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm, 
     // my estimated 1mW 0dBm 200
     // measurements with an IRC power meter suggests changes (https://www.rcgroups.com/forums/showpost.php?p=49934177&postcount=888)
     uint32_t voltage_mV; // 2500 was too high
-    if (power_dbm > 28) {
-        voltage_mV = 2250; // was 2100
-        *actual_power_dbm = 30;
-    } else if (power_dbm > 25) {
-        voltage_mV = 1730;
-        *actual_power_dbm = 27;
-    } else if (power_dbm > 22) {
-        //voltage_mV = 1390;
-        //*actual_power_dbm = 23;
-        voltage_mV = 1475;
-        *actual_power_dbm = 24;
-    } else if (power_dbm > 18) {
-        voltage_mV = 1195; // was 1140
-        *actual_power_dbm = 20;
-    } else if (power_dbm > 15) {
-        voltage_mV = 1000;
-        *actual_power_dbm = 17;
-    } else if (power_dbm > 12) {
-        voltage_mV = 875;
-        *actual_power_dbm = 14;
-    } else if (power_dbm > 5) {
-        voltage_mV = 720;
-        *actual_power_dbm = 10;
-    } else {
-        voltage_mV = 100; // was 200
-        *actual_power_dbm = 3; // was 0
+    if        (power_dbm >= POWER_30_DBM) {  voltage_mV = 2250;  *actual_power_dbm = 30;
+    } else if (power_dbm >= POWER_27_DBM) {  voltage_mV = 1730;  *actual_power_dbm = 27;
+    } else if (power_dbm >= POWER_24_DBM) {  voltage_mV = 1475;  *actual_power_dbm = 24;
+    } else if (power_dbm >= POWER_20_DBM) {  voltage_mV = 1195;  *actual_power_dbm = 20;
+    } else if (power_dbm >= POWER_17_DBM) {  voltage_mV = 1000;  *actual_power_dbm = 17;
+    } else if (power_dbm >= POWER_14_DBM) {  voltage_mV =  875;  *actual_power_dbm = 14;
+    } else if (power_dbm >= POWER_10_DBM) {  voltage_mV =  720;  *actual_power_dbm = 10;
+    } else                                {  voltage_mV =  100;  *actual_power_dbm =  3;
     }
 
     //if (!dac->initialized) return;

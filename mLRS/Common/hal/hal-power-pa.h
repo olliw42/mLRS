@@ -72,28 +72,12 @@ const rfpower_t rfpower_list[] = {
 // SX1280 power setting can vary from 0 .. 31 which corresponds to -18 dBm .. 13 dBm
 void sx128x_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm)
 {
-    if (power_dbm >= POWER_30_DBM) {
-        *sx_power = 19;
-        *actual_power_dbm = 30;
-    } else
-    if (power_dbm >= POWER_27_DBM) {
-        *sx_power = 12;
-        *actual_power_dbm = 27;
-    } else
-    if (power_dbm >= POWER_24_DBM) {
-        *sx_power = 8;
-        *actual_power_dbm = 24;
-    } else
-    if (power_dbm >= POWER_20_DBM) {
-        *sx_power = 4;
-        *actual_power_dbm = 20;
-    } else
-    if (power_dbm >= POWER_17_DBM) {
-        *sx_power = 1;
-        *actual_power_dbm = 17;
-    } else {
-        *sx_power = 0;
-        *actual_power_dbm = 16;
+    if        (power_dbm >= POWER_30_DBM) {  *sx_power = 19;  *actual_power_dbm = 30;
+    } else if (power_dbm >= POWER_27_DBM) {  *sx_power = 12;  *actual_power_dbm = 27;
+    } else if (power_dbm >= POWER_24_DBM) {  *sx_power =  8;  *actual_power_dbm = 24;
+    } else if (power_dbm >= POWER_20_DBM) {  *sx_power =  4;  *actual_power_dbm = 20;
+    } else if (power_dbm >= POWER_17_DBM) {  *sx_power =  1;  *actual_power_dbm = 17;
+    } else                                {  *sx_power =  0;  *actual_power_dbm = 16;
     }
 }
 
@@ -113,28 +97,12 @@ const rfpower_t rfpower_list[] = {
 
 void sx128x_rfpower_calc(const int8_t power_dbm, int8_t* sx_power, int8_t* actual_power_dbm)
 {
-    if (power_dbm >= POWER_30_DBM) {
-        *sx_power = 19;
-        *actual_power_dbm = 30;
-    } else
-    if (power_dbm >= POWER_27_DBM) {
-        *sx_power = 12;
-        *actual_power_dbm = 27;
-    } else
-    if (power_dbm >= POWER_24_DBM) {
-        *sx_power = 8;
-        *actual_power_dbm = 24;
-    } else
-    if (power_dbm >= POWER_20_DBM) {
-        *sx_power = 4;
-        *actual_power_dbm = 20;
-    } else
-    if (power_dbm >= POWER_17_DBM) {
-        *sx_power = 1;
-        *actual_power_dbm = 17;
-    } else {
-        *sx_power = 0;
-        *actual_power_dbm = 16;
+    if        (power_dbm >= POWER_30_DBM) {  *sx_power = 19;  *actual_power_dbm = 30;
+    } else if (power_dbm >= POWER_27_DBM) {  *sx_power = 12;  *actual_power_dbm = 27;
+    } else if (power_dbm >= POWER_24_DBM) {  *sx_power =  8;  *actual_power_dbm = 24;
+    } else if (power_dbm >= POWER_20_DBM) {  *sx_power =  4;  *actual_power_dbm = 20;
+    } else if (power_dbm >= POWER_17_DBM) {  *sx_power =  1;  *actual_power_dbm = 17;
+    } else                                {  *sx_power =  0;  *actual_power_dbm = 16;
     }
 }
 

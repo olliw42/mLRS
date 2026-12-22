@@ -155,7 +155,6 @@ IRAM_ATTR void esp_gpio0_low(void) { gpio_high(ESP_GPIO0); }
 
 //-- POWER
 
-#include "../../setup_types.h" // needed for frequency band condition in rfpower calc
 #define SX_USE_LP_PA              // "radio_rfo_hf: true": selects LP PA for Sub-GHz (LR11XX_RADIO_PA_SEL_LP), maximum +14 dBm
 #define SX_PA_DAC_IO              IO_P26  // "power_apc2"
 
@@ -203,59 +202,26 @@ const int8_t  power_values_900[] = {-18, -15, -12, -9,  -5,  -1,  3}; // "power_
 const int8_t  power_values_2p4[] = {-18, -15, -11, -8,  -5,  -1,  2}; // "power_values_dual"
 
     if (frequency_band == SX_FHSS_FREQUENCY_BAND_2P4_GHZ) {
-        if (power_dbm >= POWER_30_DBM) { // -> 30
-            *sx_power = power_values_2p4[6];
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) { // -> 27
-            *sx_power = power_values_2p4[5];
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) { // -> 24
-            *sx_power = power_values_2p4[4];
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) { // -> 20
-            *sx_power = power_values_2p4[3];
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) { // -> 17
-            *sx_power = power_values_2p4[2];
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) { // -> 14
-            *sx_power = power_values_2p4[1];
-            *actual_power_dbm = 14;
-        } else {
-            *sx_power = power_values_2p4[0];
-            *actual_power_dbm = 10;
+        if        (power_dbm >= POWER_30_DBM) {  *sx_power = power_values_2p4[6];  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  *sx_power = power_values_2p4[5];  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  *sx_power = power_values_2p4[4];  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  *sx_power = power_values_2p4[3];  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {  *sx_power = power_values_2p4[2];  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {  *sx_power = power_values_2p4[1];  *actual_power_dbm = 14;
+        } else                                {  *sx_power = power_values_2p4[0];  *actual_power_dbm = 10;
         }
     } else {
         uint8_t dac = 120;
-        if (power_dbm >= POWER_30_DBM) { // -> 30
-            dac = power_values_dac[6];
-            *sx_power = power_values_900[6];
-            *actual_power_dbm = 30;
-        } else if (power_dbm >= POWER_27_DBM) { // -> 27
-            dac = power_values_dac[5];
-            *sx_power = power_values_900[5];
-            *actual_power_dbm = 27;
-        } else if (power_dbm >= POWER_24_DBM) { // -> 24
-            dac = power_values_dac[4];
-            *sx_power = power_values_900[4];
-            *actual_power_dbm = 24;
-        } else if (power_dbm >= POWER_20_DBM) { // -> 20
-            dac = power_values_dac[3];
-            *sx_power = power_values_900[3];
-            *actual_power_dbm = 20;
-        } else if (power_dbm >= POWER_17_DBM) { // -> 17
-            dac = power_values_dac[2];
-            *sx_power = power_values_900[2];
-            *actual_power_dbm = 17;
-        } else if (power_dbm >= POWER_14_DBM) { // -> 14
-            dac = power_values_dac[1];
-            *sx_power = power_values_900[1];
-            *actual_power_dbm = 14;
-        } else {
-            dac = power_values_dac[0];
-            *sx_power = power_values_900[0];
-            *actual_power_dbm = 10;
+        if        (power_dbm >= POWER_30_DBM) {  dac = power_values_dac[6];  *sx_power = power_values_900[6];  *actual_power_dbm = 30;
+        } else if (power_dbm >= POWER_27_DBM) {  dac = power_values_dac[5];  *sx_power = power_values_900[5];  *actual_power_dbm = 27;
+        } else if (power_dbm >= POWER_24_DBM) {  dac = power_values_dac[4];  *sx_power = power_values_900[4];  *actual_power_dbm = 24;
+        } else if (power_dbm >= POWER_20_DBM) {  dac = power_values_dac[3];  *sx_power = power_values_900[3];  *actual_power_dbm = 20;
+        } else if (power_dbm >= POWER_17_DBM) {  dac = power_values_dac[2];  *sx_power = power_values_900[2];  *actual_power_dbm = 17;
+        } else if (power_dbm >= POWER_14_DBM) {  dac = power_values_dac[1];  *sx_power = power_values_900[1];  *actual_power_dbm = 14;
+        } else                                {  dac = power_values_dac[0];  *sx_power = power_values_900[0];  *actual_power_dbm = 10;
         }
         dacWrite(SX_PA_DAC_IO, dac);
     }
 } */
+
+
