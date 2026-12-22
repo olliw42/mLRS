@@ -1,0 +1,145 @@
+case,band,mode_arg,mode,radio,tx_dbm,prop,range_km,gaps_km,horizon_km,period_ms,toa_us,hop,sens_dbm,lq_up_10km_pct,down_Bps_1km
+mlrs_12dBm_500m,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,12,smoothearth-rician,15.0,,47.0,53.00,23525,12,-116.50,96.6,1545
+mlrs_12dBm_500m,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,20,smoothearth-rician,22.5,,47.0,53.00,23525,12,-116.50,99.5,1547
+mlrs_12dBm_500m,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,12,smoothearth-rician,12.5,,47.0,32.00,13417,18,-114.00,93.4,2556
+mlrs_12dBm_500m,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,20,smoothearth-rician,20.0,,47.0,32.00,13417,18,-114.00,99.3,2562
+mlrs_12dBm_500m,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,12,smoothearth-rician,12.5,,47.0,20.00,7890,24,-111.00,92.1,4080
+mlrs_12dBm_500m,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,20,smoothearth-rician,17.5,,47.0,20.00,7890,24,-111.00,99.1,4097
+mlrs_12dBm_500m,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,12,smoothearth-rician,10.0,,47.0,9.00,2390,24,-104.00,86.3,9066
+mlrs_12dBm_500m,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,20,smoothearth-rician,15.0,,47.0,9.00,2390,24,-104.00,98.5,9105
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,12,fspl,45.0,,47.0,53.00,23525,12,-116.50,100.0,1547
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,20,fspl,47.0,,47.0,53.00,23525,12,-116.50,100.0,1547
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,12,smoothearth,22.5,,47.0,53.00,23525,12,-116.50,100.0,1547
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,20,smoothearth,30.0,,47.0,53.00,23525,12,-116.50,100.0,1547
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,12,smoothearth-rician,15.0,,47.0,53.00,23525,12,-116.50,96.6,1545
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,20,smoothearth-rician,22.5,,47.0,53.00,23525,12,-116.50,99.5,1547
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,12,tworay-rician,12.5,,47.0,53.00,23525,12,-116.50,90.9,1545
+none,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,20,tworay-rician,25.0,,47.0,53.00,23525,12,-116.50,98.9,1547
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,12,fspl,35.0,,47.0,32.00,13417,18,-114.00,100.0,2562
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,20,fspl,47.0,,47.0,32.00,13417,18,-114.00,100.0,2562
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,12,smoothearth,20.0,,47.0,32.00,13417,18,-114.00,100.0,2562
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,20,smoothearth,27.5,,47.0,32.00,13417,18,-114.00,100.0,2562
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,12,smoothearth-rician,12.5,,47.0,32.00,13417,18,-114.00,94.7,2556
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,20,smoothearth-rician,20.0,,47.0,32.00,13417,18,-114.00,99.4,2562
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,12,tworay-rician,10.0,,47.0,32.00,13417,18,-114.00,86.8,2562
+none,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,20,tworay-rician,22.5,,47.0,32.00,13417,18,-114.00,98.5,2562
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,12,fspl,22.5,,47.0,20.00,7890,24,-111.00,100.0,4100
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,20,fspl,47.0,,47.0,20.00,7890,24,-111.00,100.0,4100
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,12,smoothearth,17.5,,47.0,20.00,7890,24,-111.00,100.0,4100
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,20,smoothearth,25.0,,47.0,20.00,7890,24,-111.00,100.0,4100
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,12,smoothearth-rician,12.5,,47.0,20.00,7890,24,-111.00,92.1,4080
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,20,smoothearth-rician,17.5,,47.0,20.00,7890,24,-111.00,99.1,4097
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,12,tworay-rician,10.0,,47.0,20.00,7890,24,-111.00,80.4,4087
+none,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,20,tworay-rician,22.5,,47.0,20.00,7890,24,-111.00,97.3,4099
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,12,fspl,10.0,,47.0,9.00,2390,24,-104.00,96.9,9111
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,20,fspl,30.0,,47.0,9.00,2390,24,-104.00,100.0,9111
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,12,smoothearth,12.5,,47.0,9.00,2390,24,-104.00,100.0,9111
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,20,smoothearth,20.0,,47.0,9.00,2390,24,-104.00,100.0,9111
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,12,smoothearth-rician,10.0,,47.0,9.00,2390,24,-104.00,86.3,9066
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,20,smoothearth-rician,15.0,,47.0,9.00,2390,24,-104.00,98.5,9105
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,12,tworay-rician,7.0,,47.0,9.00,2390,24,-104.00,55.9,9088
+none,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,20,tworay-rician,17.5,,47.0,9.00,2390,24,-104.00,95.9,9109
+wifi_20dBm_100m_30pct,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,12,smoothearth-rician,0.0,,47.0,53.00,23525,12,-116.50,96.2,1201
+wifi_20dBm_100m_30pct,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,20,smoothearth-rician,0.5,,47.0,53.00,23525,12,-116.50,99.4,1215
+wifi_20dBm_100m_30pct,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,12,smoothearth-rician,0.0,,47.0,32.00,13417,18,-114.00,93.9,1750
+wifi_20dBm_100m_30pct,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,20,smoothearth-rician,0.5,,47.0,32.00,13417,18,-114.00,99.1,1768
+wifi_20dBm_100m_30pct,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,12,smoothearth-rician,0.0,,47.0,20.00,7890,24,-111.00,90.7,2721
+wifi_20dBm_100m_30pct,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,20,smoothearth-rician,0.0,,47.0,20.00,7890,24,-111.00,98.9,2754
+wifi_20dBm_100m_30pct,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,12,smoothearth-rician,0.0,,47.0,9.00,2390,24,-104.00,83.0,6779
+wifi_20dBm_100m_30pct,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,20,smoothearth-rician,0.0,,47.0,9.00,2390,24,-104.00,98.3,6878
+wifi_20dBm_20m_30pct,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,12,smoothearth-rician,0.0,,47.0,53.00,23525,12,-116.50,96.2,1201
+wifi_20dBm_20m_30pct,2g4,19hz,19 Hz,LoRa SF7 BW812 CR 4/5 LI,20,smoothearth-rician,0.0,,47.0,53.00,23525,12,-116.50,99.4,1203
+wifi_20dBm_20m_30pct,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,12,smoothearth-rician,0.0,,47.0,32.00,13417,18,-114.00,93.9,1745
+wifi_20dBm_20m_30pct,2g4,31hz,31 Hz,LoRa SF6 BW812 CR 4/5 LI,20,smoothearth-rician,0.0,,47.0,32.00,13417,18,-114.00,99.1,1755
+wifi_20dBm_20m_30pct,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,12,smoothearth-rician,0.0,,47.0,20.00,7890,24,-111.00,90.7,2711
+wifi_20dBm_20m_30pct,2g4,50hz,50 Hz,LoRa SF5 BW812 CR 4/5 LI,20,smoothearth-rician,0.0,,47.0,20.00,7890,24,-111.00,98.9,2734
+wifi_20dBm_20m_30pct,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,12,smoothearth-rician,0.0,,47.0,9.00,2390,24,-104.00,83.0,6769
+wifi_20dBm_20m_30pct,2g4,flrc,FLRC 111 Hz,FLRC 650 CR 6/12,20,smoothearth-rician,0.0,,47.0,9.00,2390,24,-104.00,98.3,6802
+ism_14dBm_1km_100pct,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,15.0,,47.0,53.00,22558,6,-119.00,96.5,1543
+ism_14dBm_1km_100pct,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,22.5,,47.0,53.00,22558,6,-119.00,99.4,1546
+ism_14dBm_1km_100pct,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,15.0,,47.0,53.00,22558,6,-119.00,96.5,1543
+ism_14dBm_1km_100pct,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,22.5,,47.0,53.00,22558,6,-119.00,99.4,1546
+ism_14dBm_1km_100pct,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,14,smoothearth-rician,12.5,,47.0,32.00,13198,6,-116.00,94.2,2556
+ism_14dBm_1km_100pct,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,smoothearth-rician,20.0,,47.0,32.00,13198,6,-116.00,99.4,2561
+ism_14dBm_1km_100pct,868,fsk,FSK 50 Hz,FSK 100 kbit/s,14,smoothearth-rician,10.0,,47.0,20.00,7600,6,-110.50,81.3,4014
+ism_14dBm_1km_100pct,868,fsk,FSK 50 Hz,FSK 100 kbit/s,22,smoothearth-rician,15.0,,47.0,20.00,7600,6,-110.50,95.4,4091
+lorawan_14dBm_300m_1pct,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,20.0,,47.0,53.00,22558,6,-119.00,99.4,1544
+lorawan_14dBm_300m_1pct,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,30.0,,47.0,53.00,22558,6,-119.00,99.9,1547
+lorawan_14dBm_300m_1pct,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,20.0,,47.0,53.00,22558,6,-119.00,99.4,1544
+lorawan_14dBm_300m_1pct,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,30.0,,47.0,53.00,22558,6,-119.00,99.9,1547
+lorawan_14dBm_300m_1pct,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,14,smoothearth-rician,20.0,,47.0,32.00,13198,6,-116.00,99.1,2557
+lorawan_14dBm_300m_1pct,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,32.00,13198,6,-116.00,99.8,2560
+lorawan_14dBm_300m_1pct,868,fsk,FSK 50 Hz,FSK 100 kbit/s,14,smoothearth-rician,15.0,,47.0,20.00,7600,6,-110.50,97.3,4089
+lorawan_14dBm_300m_1pct,868,fsk,FSK 50 Hz,FSK 100 kbit/s,22,smoothearth-rician,20.0,,47.0,20.00,7600,6,-110.50,99.5,4091
+mlrs_22dBm_500m,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,20.0,,47.0,53.00,22558,6,-119.00,93.9,1503
+mlrs_22dBm_500m,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,53.00,22558,6,-119.00,99.1,1542
+mlrs_22dBm_500m,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,20.0,,47.0,53.00,22558,6,-119.00,93.9,1503
+mlrs_22dBm_500m,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,53.00,22558,6,-119.00,99.1,1542
+mlrs_22dBm_500m,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,14,smoothearth-rician,17.5,,47.0,32.00,13198,6,-116.00,93.5,2463
+mlrs_22dBm_500m,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,smoothearth-rician,25.0,,47.0,32.00,13198,6,-116.00,97.9,2544
+mlrs_22dBm_500m,868,fsk,FSK 50 Hz,FSK 100 kbit/s,14,smoothearth-rician,12.5,,47.0,20.00,7600,6,-110.50,91.7,3872
+mlrs_22dBm_500m,868,fsk,FSK 50 Hz,FSK 100 kbit/s,22,smoothearth-rician,20.0,,47.0,20.00,7600,6,-110.50,94.2,3940
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,14,fspl,47.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,fspl,47.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,14,smoothearth,30.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,smoothearth,40.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,20.0,,47.0,53.00,22558,6,-119.00,98.8,1547
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,53.00,22558,6,-119.00,99.9,1547
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,14,tworay-rician,25.0,,47.0,53.00,22558,6,-119.00,99.0,1547
+none,868,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,tworay-rician,37.5,,47.0,53.00,22558,6,-119.00,99.9,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,14,fspl,47.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,fspl,47.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,14,smoothearth,30.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,smoothearth,40.0,,47.0,53.00,22558,6,-119.00,100.0,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,14,smoothearth-rician,20.0,,47.0,53.00,22558,6,-119.00,98.8,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,53.00,22558,6,-119.00,99.9,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,14,tworay-rician,25.0,,47.0,53.00,22558,6,-119.00,99.0,1547
+none,868,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,tworay-rician,37.5,,47.0,53.00,22558,6,-119.00,99.9,1547
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,14,fspl,47.0,,47.0,32.00,13198,6,-116.00,100.0,2562
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,fspl,47.0,,47.0,32.00,13198,6,-116.00,100.0,2562
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,14,smoothearth,25.0,,47.0,32.00,13198,6,-116.00,100.0,2562
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,smoothearth,35.0,,47.0,32.00,13198,6,-116.00,100.0,2562
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,14,smoothearth-rician,17.5,,47.0,32.00,13198,6,-116.00,98.8,2562
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,32.00,13198,6,-116.00,99.8,2562
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,14,tworay-rician,22.5,,47.0,32.00,13198,6,-116.00,98.9,2562
+none,868,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,tworay-rician,35.0,,47.0,32.00,13198,6,-116.00,99.8,2562
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,14,fspl,47.0,,47.0,20.00,7600,6,-110.50,100.0,4100
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,22,fspl,47.0,,47.0,20.00,7600,6,-110.50,100.0,4100
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,14,smoothearth,17.5,,47.0,20.00,7600,6,-110.50,100.0,4100
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,22,smoothearth,25.0,,47.0,20.00,7600,6,-110.50,100.0,4100
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,14,smoothearth-rician,15.0,,47.0,20.00,7600,6,-110.50,97.0,4097
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,22,smoothearth-rician,20.0,,47.0,20.00,7600,6,-110.50,99.5,4098
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,14,tworay-rician,15.0,,47.0,20.00,7600,6,-110.50,97.6,4097
+none,868,fsk,FSK 50 Hz,FSK 100 kbit/s,22,tworay-rician,25.0,,47.0,20.00,7600,6,-110.50,99.6,4099
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,fspl,47.0,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,30,fspl,47.0,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,smoothearth,40.0,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,30,smoothearth,47.5,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,53.00,22558,25,-119.00,99.8,1547
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,30,smoothearth-rician,40.0,,47.0,53.00,22558,25,-119.00,99.9,1547
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,22,tworay-rician,37.5,,47.0,53.00,22558,25,-119.00,99.9,1547
+none,915,19hz,19 Hz,LoRa SF6 BW500 CR 4/5,30,tworay-rician,47.0,,47.0,53.00,22558,25,-119.00,99.9,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,fspl,47.0,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,30,fspl,47.0,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,smoothearth,40.0,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,30,smoothearth,47.5,,47.0,53.00,22558,25,-119.00,100.0,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,53.00,22558,25,-119.00,99.8,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,30,smoothearth-rician,40.0,,47.0,53.00,22558,25,-119.00,99.9,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,22,tworay-rician,37.5,,47.0,53.00,22558,25,-119.00,99.9,1547
+none,915,19hz7x,19 Hz 7x,LoRa SF6 BW500 CR 4/5,30,tworay-rician,47.0,,47.0,53.00,22558,25,-119.00,99.9,1547
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,fspl,47.0,,47.0,32.00,13198,25,-116.00,100.0,2562
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,30,fspl,47.0,,47.0,32.00,13198,25,-116.00,100.0,2562
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,smoothearth,35.0,,47.0,32.00,13198,25,-116.00,100.0,2562
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,30,smoothearth,45.0,,47.0,32.00,13198,25,-116.00,100.0,2562
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,smoothearth-rician,27.5,,47.0,32.00,13198,25,-116.00,99.8,2562
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,30,smoothearth-rician,37.5,,47.0,32.00,13198,25,-116.00,100.0,2562
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,22,tworay-rician,35.0,,47.0,32.00,13198,25,-116.00,99.9,2562
+none,915,31hz,31 Hz,LoRa SF5 BW500 CR 4/5,30,tworay-rician,47.0,,47.0,32.00,13198,25,-116.00,100.0,2562
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,22,fspl,47.0,,47.0,20.00,7600,25,-110.50,100.0,4100
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,30,fspl,47.0,,47.0,20.00,7600,25,-110.50,100.0,4100
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,22,smoothearth,25.0,,47.0,20.00,7600,25,-110.50,100.0,4100
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,30,smoothearth,37.5,,47.0,20.00,7600,25,-110.50,100.0,4100
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,22,smoothearth-rician,20.0,,47.0,20.00,7600,25,-110.50,99.4,4100
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,30,smoothearth-rician,30.0,,47.0,20.00,7600,25,-110.50,100.0,4100
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,22,tworay-rician,25.0,,47.0,20.00,7600,25,-110.50,99.6,4100
+none,915,fsk,FSK 50 Hz,FSK 100 kbit/s,30,tworay-rician,40.0,,47.0,20.00,7600,25,-110.50,100.0,4100
