@@ -46,3 +46,6 @@
 [submodule "mLRS/modules/dronecan/DSDL"]
 	path = mLRS/modules/dronecan/DSDL
 	url = https://github.com/dronecan/DSDL.git
+[submodule "sdr-phy"]
+	path = tools/sdr/lora_flrc_sdr
+	url = https://github.com/ipmgroup/lora_flrc_sdr
