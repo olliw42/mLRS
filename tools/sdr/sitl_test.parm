@@ -1,0 +1,9 @@
+# Dedicated local simulator only. Never load on a real flight controller.
+FS_THR_ENABLE 0
+FS_GCS_ENABLE 0
+ARMING_CHECK 0
+FLTMODE_CH 0
+CIRCLE_RADIUS 2000
+CIRCLE_RATE 20
+# Simulation only. Allow time for the simulated EKF to finish yaw alignment.
+DISARM_DELAY 10
