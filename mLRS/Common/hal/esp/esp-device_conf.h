@@ -193,6 +193,15 @@
   #define FREQUENCY_BAND_915_MHZ_FCC
 #endif
 
+#ifdef RX_GEPRC_LR20_ESP32C3
+  #define DEVICE_NAME "GEPRC LR20"
+  #define DEVICE_IS_RECEIVER
+  #define DEVICE_HAS_LR20xx
+  #define FREQUENCY_BAND_2P4_GHZ
+  #define FREQUENCY_BAND_868_MHZ
+  #define FREQUENCY_BAND_915_MHZ_FCC
+#endif
+
 
 //-------------------------------------------------------
 //-- ESP Tx Modules (external)

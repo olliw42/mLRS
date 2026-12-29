@@ -110,6 +110,10 @@
 #include "rx-hal-radiomaster-xr1-esp32c3.h"
 #endif
 
+#ifdef RX_GEPRC_LR20_ESP32C3
+#include "rx-hal-geprc-lr20-esp32c3.h"
+#endif
+
 #ifdef TX_RADIOMASTER_RP4TD_2400_ESP32
 #include "tx-hal-radiomaster-rp4td-2400-esp32.h"
 #endif
